@@ -1,0 +1,1280 @@
+Python Library Documentation: package collections
+
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">collections</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/srisaiko.singamaneni/.pyenv/versions/3.11.9/lib/python3.11/collections/__init__.py">/Users/srisaiko.singamaneni/.pyenv/versions/3.11.9/lib/python3.11/collections/__init__.py</a><br><a href="https://docs.python.org/3.11/library/collections.html">Module Reference</a></td></tr></table>
+    <p><span class="code">This&nbsp;module&nbsp;implements&nbsp;specialized&nbsp;container&nbsp;datatypes&nbsp;providing<br>
+alternatives&nbsp;to&nbsp;Python's&nbsp;general&nbsp;purpose&nbsp;built-in&nbsp;containers,&nbsp;<a href="builtins.html#dict">dict</a>,<br>
+list,&nbsp;set,&nbsp;and&nbsp;tuple.<br>
+&nbsp;<br>
+*&nbsp;namedtuple&nbsp;&nbsp;&nbsp;factory&nbsp;function&nbsp;for&nbsp;creating&nbsp;tuple&nbsp;subclasses&nbsp;with&nbsp;named&nbsp;fields<br>
+*&nbsp;<a href="#deque">deque</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list-like&nbsp;container&nbsp;with&nbsp;fast&nbsp;appends&nbsp;and&nbsp;pops&nbsp;on&nbsp;either&nbsp;end<br>
+*&nbsp;<a href="#ChainMap">ChainMap</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="builtins.html#dict">dict</a>-like&nbsp;class&nbsp;for&nbsp;creating&nbsp;a&nbsp;single&nbsp;view&nbsp;of&nbsp;multiple&nbsp;mappings<br>
+*&nbsp;<a href="#Counter">Counter</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;subclass&nbsp;for&nbsp;counting&nbsp;hashable&nbsp;objects<br>
+*&nbsp;<a href="#OrderedDict">OrderedDict</a>&nbsp;&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;subclass&nbsp;that&nbsp;remembers&nbsp;the&nbsp;order&nbsp;entries&nbsp;were&nbsp;added<br>
+*&nbsp;<a href="#defaultdict">defaultdict</a>&nbsp;&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;subclass&nbsp;that&nbsp;calls&nbsp;a&nbsp;factory&nbsp;function&nbsp;to&nbsp;supply&nbsp;missing&nbsp;values<br>
+*&nbsp;<a href="#UserDict">UserDict</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wrapper&nbsp;around&nbsp;dictionary&nbsp;objects&nbsp;for&nbsp;easier&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;subclassing<br>
+*&nbsp;<a href="#UserList">UserList</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wrapper&nbsp;around&nbsp;list&nbsp;objects&nbsp;for&nbsp;easier&nbsp;list&nbsp;subclassing<br>
+*&nbsp;<a href="#UserString">UserString</a>&nbsp;&nbsp;&nbsp;wrapper&nbsp;around&nbsp;string&nbsp;objects&nbsp;for&nbsp;easier&nbsp;string&nbsp;subclassing</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Package Contents</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="collections.abc.html">abc</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#dict">builtins.dict</a>(<a href="builtins.html#object">builtins.object</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="collections.html#Counter">Counter</a>
+</dt><dt class="heading-text"><a href="collections.html#OrderedDict">OrderedDict</a>
+</dt><dt class="heading-text"><a href="collections.html#defaultdict">defaultdict</a>
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="collections.html#deque">deque</a>
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="collections.abc.html#MutableMapping">collections.abc.MutableMapping</a>(<a href="collections.abc.html#Mapping">collections.abc.Mapping</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="collections.html#ChainMap">ChainMap</a>
+</dt><dt class="heading-text"><a href="collections.html#UserDict">UserDict</a>
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="collections.abc.html#MutableSequence">collections.abc.MutableSequence</a>(<a href="collections.abc.html#Sequence">collections.abc.Sequence</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="collections.html#UserList">UserList</a>
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="collections.abc.html#Sequence">collections.abc.Sequence</a>(<a href="collections.abc.html#Reversible">collections.abc.Reversible</a>, <a href="collections.abc.html#Collection">collections.abc.Collection</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="collections.html#UserString">UserString</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ChainMap">class <strong>ChainMap</strong></a>(<a href="collections.abc.html#MutableMapping">collections.abc.MutableMapping</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ChainMap">ChainMap</a>(*maps)<br>
+&nbsp;<br>
+A&nbsp;<a href="#ChainMap">ChainMap</a>&nbsp;groups&nbsp;multiple&nbsp;dicts&nbsp;(or&nbsp;other&nbsp;mappings)&nbsp;together<br>
+to&nbsp;create&nbsp;a&nbsp;single,&nbsp;updateable&nbsp;view.<br>
+&nbsp;<br>
+The&nbsp;underlying&nbsp;mappings&nbsp;are&nbsp;stored&nbsp;in&nbsp;a&nbsp;list.&nbsp;&nbsp;That&nbsp;list&nbsp;is&nbsp;public&nbsp;and&nbsp;can<br>
+be&nbsp;accessed&nbsp;or&nbsp;updated&nbsp;using&nbsp;the&nbsp;*maps*&nbsp;attribute.&nbsp;&nbsp;There&nbsp;is&nbsp;no&nbsp;other<br>
+state.<br>
+&nbsp;<br>
+Lookups&nbsp;search&nbsp;the&nbsp;underlying&nbsp;mappings&nbsp;successively&nbsp;until&nbsp;a&nbsp;key&nbsp;is&nbsp;found.<br>
+In&nbsp;contrast,&nbsp;writes,&nbsp;updates,&nbsp;and&nbsp;deletions&nbsp;only&nbsp;operate&nbsp;on&nbsp;the&nbsp;first<br>
+mapping.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="collections.html#ChainMap">ChainMap</a></dd>
+<dd><a href="collections.abc.html#MutableMapping">collections.abc.MutableMapping</a></dd>
+<dd><a href="collections.abc.html#Mapping">collections.abc.Mapping</a></dd>
+<dd><a href="collections.abc.html#Collection">collections.abc.Collection</a></dd>
+<dd><a href="collections.abc.html#Sized">collections.abc.Sized</a></dd>
+<dd><a href="collections.abc.html#Iterable">collections.abc.Iterable</a></dd>
+<dd><a href="collections.abc.html#Container">collections.abc.Container</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="ChainMap-__bool__"><strong>__bool__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="ChainMap-__contains__"><strong>__contains__</strong></a>(self, key)</dt></dl>
+
+<dl><dt><a name="ChainMap-__copy__"><strong>__copy__</strong></a> = <a href="#ChainMap-copy">copy</a>(self)</dt></dl>
+
+<dl><dt><a name="ChainMap-__delitem__"><strong>__delitem__</strong></a>(self, key)</dt></dl>
+
+<dl><dt><a name="ChainMap-__getitem__"><strong>__getitem__</strong></a>(self, key)</dt></dl>
+
+<dl><dt><a name="ChainMap-__init__"><strong>__init__</strong></a>(self, *maps)</dt><dd><span class="code">Initialize&nbsp;a&nbsp;<a href="#ChainMap">ChainMap</a>&nbsp;by&nbsp;setting&nbsp;*maps*&nbsp;to&nbsp;the&nbsp;given&nbsp;mappings.<br>
+If&nbsp;no&nbsp;mappings&nbsp;are&nbsp;provided,&nbsp;a&nbsp;single&nbsp;empty&nbsp;dictionary&nbsp;is&nbsp;used.</span></dd></dl>
+
+<dl><dt><a name="ChainMap-__ior__"><strong>__ior__</strong></a>(self, other)</dt></dl>
+
+<dl><dt><a name="ChainMap-__iter__"><strong>__iter__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="ChainMap-__len__"><strong>__len__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="ChainMap-__missing__"><strong>__missing__</strong></a>(self, key)</dt></dl>
+
+<dl><dt><a name="ChainMap-__or__"><strong>__or__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self|value.</span></dd></dl>
+
+<dl><dt><a name="ChainMap-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="ChainMap-__ror__"><strong>__ror__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;value|self.</span></dd></dl>
+
+<dl><dt><a name="ChainMap-__setitem__"><strong>__setitem__</strong></a>(self, key, value)</dt></dl>
+
+<dl><dt><a name="ChainMap-clear"><strong>clear</strong></a>(self)</dt><dd><span class="code">Clear&nbsp;maps[0],&nbsp;leaving&nbsp;maps[1:]&nbsp;intact.</span></dd></dl>
+
+<dl><dt><a name="ChainMap-copy"><strong>copy</strong></a>(self)</dt><dd><span class="code">New&nbsp;<a href="#ChainMap">ChainMap</a>&nbsp;or&nbsp;subclass&nbsp;with&nbsp;a&nbsp;new&nbsp;copy&nbsp;of&nbsp;maps[0]&nbsp;and&nbsp;refs&nbsp;to&nbsp;maps[1:]</span></dd></dl>
+
+<dl><dt><a name="ChainMap-get"><strong>get</strong></a>(self, key, default=None)</dt><dd><span class="code">D.<a href="#ChainMap-get">get</a>(k[,d])&nbsp;-&gt;&nbsp;D[k]&nbsp;if&nbsp;k&nbsp;in&nbsp;D,&nbsp;else&nbsp;d.&nbsp;&nbsp;d&nbsp;defaults&nbsp;to&nbsp;None.</span></dd></dl>
+
+<dl><dt><a name="ChainMap-new_child"><strong>new_child</strong></a>(self, m=None, **kwargs)</dt><dd><span class="code">New&nbsp;<a href="#ChainMap">ChainMap</a>&nbsp;with&nbsp;a&nbsp;new&nbsp;map&nbsp;followed&nbsp;by&nbsp;all&nbsp;previous&nbsp;maps.<br>
+If&nbsp;no&nbsp;map&nbsp;is&nbsp;provided,&nbsp;an&nbsp;empty&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;is&nbsp;used.<br>
+Keyword&nbsp;arguments&nbsp;update&nbsp;the&nbsp;map&nbsp;or&nbsp;new&nbsp;empty&nbsp;<a href="builtins.html#dict">dict</a>.</span></dd></dl>
+
+<dl><dt><a name="ChainMap-pop"><strong>pop</strong></a>(self, key, *args)</dt><dd><span class="code">Remove&nbsp;*key*&nbsp;from&nbsp;maps[0]&nbsp;and&nbsp;return&nbsp;its&nbsp;value.&nbsp;Raise&nbsp;KeyError&nbsp;if&nbsp;*key*&nbsp;not&nbsp;in&nbsp;maps[0].</span></dd></dl>
+
+<dl><dt><a name="ChainMap-popitem"><strong>popitem</strong></a>(self)</dt><dd><span class="code">Remove&nbsp;and&nbsp;return&nbsp;an&nbsp;item&nbsp;pair&nbsp;from&nbsp;maps[0].&nbsp;Raise&nbsp;KeyError&nbsp;is&nbsp;maps[0]&nbsp;is&nbsp;empty.</span></dd></dl>
+
+<hr>
+Class methods defined here:<br>
+<dl><dt><a name="ChainMap-fromkeys"><strong>fromkeys</strong></a>(iterable, *args)</dt><dd><span class="code">Create&nbsp;a&nbsp;<a href="#ChainMap">ChainMap</a>&nbsp;with&nbsp;a&nbsp;single&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;created&nbsp;from&nbsp;the&nbsp;iterable.</span></dd></dl>
+
+<hr>
+Readonly properties defined here:<br>
+<dl><dt><strong>parents</strong></dt>
+<dd><span class="code">New&nbsp;ChainMap&nbsp;from&nbsp;maps[1:].</span></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Methods inherited from <a href="collections.abc.html#MutableMapping">collections.abc.MutableMapping</a>:<br>
+<dl><dt><a name="ChainMap-setdefault"><strong>setdefault</strong></a>(self, key, default=None)</dt><dd><span class="code">D.<a href="#ChainMap-setdefault">setdefault</a>(k[,d])&nbsp;-&gt;&nbsp;D.<a href="#ChainMap-get">get</a>(k,d),&nbsp;also&nbsp;set&nbsp;D[k]=d&nbsp;if&nbsp;k&nbsp;not&nbsp;in&nbsp;D</span></dd></dl>
+
+<dl><dt><a name="ChainMap-update"><strong>update</strong></a>(self, other=(), /, **kwds)</dt><dd><span class="code">D.<a href="#ChainMap-update">update</a>([E,&nbsp;]**F)&nbsp;-&gt;&nbsp;None.&nbsp;&nbsp;Update&nbsp;D&nbsp;from&nbsp;mapping/iterable&nbsp;E&nbsp;and&nbsp;F.<br>
+If&nbsp;E&nbsp;present&nbsp;and&nbsp;has&nbsp;a&nbsp;.<a href="#ChainMap-keys">keys</a>()&nbsp;method,&nbsp;does:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;k&nbsp;in&nbsp;E:&nbsp;D[k]&nbsp;=&nbsp;E[k]<br>
+If&nbsp;E&nbsp;present&nbsp;and&nbsp;lacks&nbsp;.<a href="#ChainMap-keys">keys</a>()&nbsp;method,&nbsp;does:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(k,&nbsp;v)&nbsp;in&nbsp;E:&nbsp;D[k]&nbsp;=&nbsp;v<br>
+In&nbsp;either&nbsp;case,&nbsp;this&nbsp;is&nbsp;followed&nbsp;by:&nbsp;for&nbsp;k,&nbsp;v&nbsp;in&nbsp;F.<a href="#ChainMap-items">items</a>():&nbsp;D[k]&nbsp;=&nbsp;v</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="collections.abc.html#Mapping">collections.abc.Mapping</a>:<br>
+<dl><dt><a name="ChainMap-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="ChainMap-items"><strong>items</strong></a>(self)</dt><dd><span class="code">D.<a href="#ChainMap-items">items</a>()&nbsp;-&gt;&nbsp;a&nbsp;set-like&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;items</span></dd></dl>
+
+<dl><dt><a name="ChainMap-keys"><strong>keys</strong></a>(self)</dt><dd><span class="code">D.<a href="#ChainMap-keys">keys</a>()&nbsp;-&gt;&nbsp;a&nbsp;set-like&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;keys</span></dd></dl>
+
+<dl><dt><a name="ChainMap-values"><strong>values</strong></a>(self)</dt><dd><span class="code">D.<a href="#ChainMap-values">values</a>()&nbsp;-&gt;&nbsp;an&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;values</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="collections.abc.html#Mapping">collections.abc.Mapping</a>:<br>
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+<dl><dt><strong>__reversed__</strong> = None</dl>
+
+<hr>
+Class methods inherited from <a href="collections.abc.html#Collection">collections.abc.Collection</a>:<br>
+<dl><dt><a name="ChainMap-__subclasshook__"><strong>__subclasshook__</strong></a>(C)</dt><dd><span class="code">Abstract&nbsp;classes&nbsp;can&nbsp;override&nbsp;this&nbsp;to&nbsp;customize&nbsp;issubclass().<br>
+&nbsp;<br>
+This&nbsp;is&nbsp;invoked&nbsp;early&nbsp;on&nbsp;by&nbsp;abc.ABCMeta.__subclasscheck__().<br>
+It&nbsp;should&nbsp;return&nbsp;True,&nbsp;False&nbsp;or&nbsp;NotImplemented.&nbsp;&nbsp;If&nbsp;it&nbsp;returns<br>
+NotImplemented,&nbsp;the&nbsp;normal&nbsp;algorithm&nbsp;is&nbsp;used.&nbsp;&nbsp;Otherwise,&nbsp;it<br>
+overrides&nbsp;the&nbsp;normal&nbsp;algorithm&nbsp;(and&nbsp;the&nbsp;outcome&nbsp;is&nbsp;cached).</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="collections.abc.html#Iterable">collections.abc.Iterable</a>:<br>
+<dl><dt><a name="ChainMap-__class_getitem__"><strong>__class_getitem__</strong></a> = GenericAlias(...)</dt><dd><span class="code">Represent&nbsp;a&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a>&nbsp;generic&nbsp;type<br>
+&nbsp;<br>
+E.g.&nbsp;for&nbsp;t&nbsp;=&nbsp;list[int],&nbsp;t.__origin__&nbsp;is&nbsp;list&nbsp;and&nbsp;t.__args__&nbsp;is&nbsp;(int,).</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Counter">class <strong>Counter</strong></a>(<a href="builtins.html#dict">builtins.dict</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Counter">Counter</a>(iterable=None,&nbsp;/,&nbsp;**kwds)<br>
+&nbsp;<br>
+Dict&nbsp;subclass&nbsp;for&nbsp;counting&nbsp;hashable&nbsp;items.&nbsp;&nbsp;Sometimes&nbsp;called&nbsp;a&nbsp;bag<br>
+or&nbsp;multiset.&nbsp;&nbsp;Elements&nbsp;are&nbsp;stored&nbsp;as&nbsp;dictionary&nbsp;keys&nbsp;and&nbsp;their&nbsp;counts<br>
+are&nbsp;stored&nbsp;as&nbsp;dictionary&nbsp;values.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>('abcdeabcdabcaba')&nbsp;&nbsp;#&nbsp;count&nbsp;elements&nbsp;from&nbsp;a&nbsp;string<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c.<a href="#Counter-most_common">most_common</a>(3)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;three&nbsp;most&nbsp;common&nbsp;elements<br>
+[('a',&nbsp;5),&nbsp;('b',&nbsp;4),&nbsp;('c',&nbsp;3)]<br>
+&gt;&gt;&gt;&nbsp;sorted(c)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;list&nbsp;all&nbsp;unique&nbsp;elements<br>
+['a',&nbsp;'b',&nbsp;'c',&nbsp;'d',&nbsp;'e']<br>
+&gt;&gt;&gt;&nbsp;''.join(sorted(c.<a href="#Counter-elements">elements</a>()))&nbsp;&nbsp;&nbsp;#&nbsp;list&nbsp;elements&nbsp;with&nbsp;repetitions<br>
+'aaaaabbbbcccdde'<br>
+&gt;&gt;&gt;&nbsp;sum(c.<a href="#Counter-values">values</a>())&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;total&nbsp;of&nbsp;all&nbsp;counts<br>
+15<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c['a']&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;count&nbsp;of&nbsp;letter&nbsp;'a'<br>
+5<br>
+&gt;&gt;&gt;&nbsp;for&nbsp;elem&nbsp;in&nbsp;'shazam':&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;update&nbsp;counts&nbsp;from&nbsp;an&nbsp;iterable<br>
+...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c[elem]&nbsp;+=&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;by&nbsp;adding&nbsp;1&nbsp;to&nbsp;each&nbsp;element's&nbsp;count<br>
+&gt;&gt;&gt;&nbsp;c['a']&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;now&nbsp;there&nbsp;are&nbsp;seven&nbsp;'a'<br>
+7<br>
+&gt;&gt;&gt;&nbsp;del&nbsp;c['b']&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;remove&nbsp;all&nbsp;'b'<br>
+&gt;&gt;&gt;&nbsp;c['b']&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;now&nbsp;there&nbsp;are&nbsp;zero&nbsp;'b'<br>
+0<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;d&nbsp;=&nbsp;<a href="#Counter">Counter</a>('simsalabim')&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;make&nbsp;another&nbsp;counter<br>
+&gt;&gt;&gt;&nbsp;c.<a href="#Counter-update">update</a>(d)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;add&nbsp;in&nbsp;the&nbsp;second&nbsp;counter<br>
+&gt;&gt;&gt;&nbsp;c['a']&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;now&nbsp;there&nbsp;are&nbsp;nine&nbsp;'a'<br>
+9<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c.<a href="#Counter-clear">clear</a>()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;empty&nbsp;the&nbsp;counter<br>
+&gt;&gt;&gt;&nbsp;c<br>
+<a href="#Counter">Counter</a>()<br>
+&nbsp;<br>
+Note:&nbsp;&nbsp;If&nbsp;a&nbsp;count&nbsp;is&nbsp;set&nbsp;to&nbsp;zero&nbsp;or&nbsp;reduced&nbsp;to&nbsp;zero,&nbsp;it&nbsp;will&nbsp;remain<br>
+in&nbsp;the&nbsp;counter&nbsp;until&nbsp;the&nbsp;entry&nbsp;is&nbsp;deleted&nbsp;or&nbsp;the&nbsp;counter&nbsp;is&nbsp;cleared:<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>('aaabbc')<br>
+&gt;&gt;&gt;&nbsp;c['b']&nbsp;-=&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;reduce&nbsp;the&nbsp;count&nbsp;of&nbsp;'b'&nbsp;by&nbsp;two<br>
+&gt;&gt;&gt;&nbsp;c.<a href="#Counter-most_common">most_common</a>()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;'b'&nbsp;is&nbsp;still&nbsp;in,&nbsp;but&nbsp;its&nbsp;count&nbsp;is&nbsp;zero<br>
+[('a',&nbsp;3),&nbsp;('c',&nbsp;1),&nbsp;('b',&nbsp;0)]<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="collections.html#Counter">Counter</a></dd>
+<dd><a href="builtins.html#dict">builtins.dict</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="Counter-__add__"><strong>__add__</strong></a>(self, other)</dt><dd><span class="code">Add&nbsp;counts&nbsp;from&nbsp;two&nbsp;counters.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;<a href="#Counter">Counter</a>('abbb')&nbsp;+&nbsp;<a href="#Counter">Counter</a>('bcc')<br>
+<a href="#Counter">Counter</a>({'b':&nbsp;4,&nbsp;'c':&nbsp;2,&nbsp;'a':&nbsp;1})</span></dd></dl>
+
+<dl><dt><a name="Counter-__and__"><strong>__and__</strong></a>(self, other)</dt><dd><span class="code">Intersection&nbsp;is&nbsp;the&nbsp;minimum&nbsp;of&nbsp;corresponding&nbsp;counts.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;<a href="#Counter">Counter</a>('abbb')&nbsp;&amp;&nbsp;<a href="#Counter">Counter</a>('bcc')<br>
+<a href="#Counter">Counter</a>({'b':&nbsp;1})</span></dd></dl>
+
+<dl><dt><a name="Counter-__delitem__"><strong>__delitem__</strong></a>(self, elem)</dt><dd><span class="code">Like&nbsp;<a href="builtins.html#dict">dict</a>.<a href="#Counter-__delitem__">__delitem__</a>()&nbsp;but&nbsp;does&nbsp;not&nbsp;raise&nbsp;KeyError&nbsp;for&nbsp;missing&nbsp;values.</span></dd></dl>
+
+<dl><dt><a name="Counter-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">True&nbsp;if&nbsp;all&nbsp;counts&nbsp;agree.&nbsp;Missing&nbsp;counts&nbsp;are&nbsp;treated&nbsp;as&nbsp;zero.</span></dd></dl>
+
+<dl><dt><a name="Counter-__ge__"><strong>__ge__</strong></a>(self, other)</dt><dd><span class="code">True&nbsp;if&nbsp;all&nbsp;counts&nbsp;in&nbsp;self&nbsp;are&nbsp;a&nbsp;superset&nbsp;of&nbsp;those&nbsp;in&nbsp;other.</span></dd></dl>
+
+<dl><dt><a name="Counter-__gt__"><strong>__gt__</strong></a>(self, other)</dt><dd><span class="code">True&nbsp;if&nbsp;all&nbsp;counts&nbsp;in&nbsp;self&nbsp;are&nbsp;a&nbsp;proper&nbsp;superset&nbsp;of&nbsp;those&nbsp;in&nbsp;other.</span></dd></dl>
+
+<dl><dt><a name="Counter-__iadd__"><strong>__iadd__</strong></a>(self, other)</dt><dd><span class="code">Inplace&nbsp;add&nbsp;from&nbsp;another&nbsp;counter,&nbsp;keeping&nbsp;only&nbsp;positive&nbsp;counts.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>('abbb')<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;+=&nbsp;<a href="#Counter">Counter</a>('bcc')<br>
+&gt;&gt;&gt;&nbsp;c<br>
+<a href="#Counter">Counter</a>({'b':&nbsp;4,&nbsp;'c':&nbsp;2,&nbsp;'a':&nbsp;1})</span></dd></dl>
+
+<dl><dt><a name="Counter-__iand__"><strong>__iand__</strong></a>(self, other)</dt><dd><span class="code">Inplace&nbsp;intersection&nbsp;is&nbsp;the&nbsp;minimum&nbsp;of&nbsp;corresponding&nbsp;counts.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>('abbb')<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;&amp;=&nbsp;<a href="#Counter">Counter</a>('bcc')<br>
+&gt;&gt;&gt;&nbsp;c<br>
+<a href="#Counter">Counter</a>({'b':&nbsp;1})</span></dd></dl>
+
+<dl><dt><a name="Counter-__init__"><strong>__init__</strong></a>(self, iterable=None, /, **kwds)</dt><dd><span class="code">Create&nbsp;a&nbsp;new,&nbsp;empty&nbsp;<a href="#Counter">Counter</a>&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;And&nbsp;if&nbsp;given,&nbsp;count&nbsp;elements<br>
+from&nbsp;an&nbsp;input&nbsp;iterable.&nbsp;&nbsp;Or,&nbsp;initialize&nbsp;the&nbsp;count&nbsp;from&nbsp;another&nbsp;mapping<br>
+of&nbsp;elements&nbsp;to&nbsp;their&nbsp;counts.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;a&nbsp;new,&nbsp;empty&nbsp;counter<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>('gallahad')&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;a&nbsp;new&nbsp;counter&nbsp;from&nbsp;an&nbsp;iterable<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>({'a':&nbsp;4,&nbsp;'b':&nbsp;2})&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;a&nbsp;new&nbsp;counter&nbsp;from&nbsp;a&nbsp;mapping<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>(a=4,&nbsp;b=2)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;a&nbsp;new&nbsp;counter&nbsp;from&nbsp;keyword&nbsp;args</span></dd></dl>
+
+<dl><dt><a name="Counter-__ior__"><strong>__ior__</strong></a>(self, other)</dt><dd><span class="code">Inplace&nbsp;union&nbsp;is&nbsp;the&nbsp;maximum&nbsp;of&nbsp;value&nbsp;from&nbsp;either&nbsp;counter.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>('abbb')<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;|=&nbsp;<a href="#Counter">Counter</a>('bcc')<br>
+&gt;&gt;&gt;&nbsp;c<br>
+<a href="#Counter">Counter</a>({'b':&nbsp;3,&nbsp;'c':&nbsp;2,&nbsp;'a':&nbsp;1})</span></dd></dl>
+
+<dl><dt><a name="Counter-__isub__"><strong>__isub__</strong></a>(self, other)</dt><dd><span class="code">Inplace&nbsp;subtract&nbsp;counter,&nbsp;but&nbsp;keep&nbsp;only&nbsp;results&nbsp;with&nbsp;positive&nbsp;counts.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>('abbbc')<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;-=&nbsp;<a href="#Counter">Counter</a>('bccd')<br>
+&gt;&gt;&gt;&nbsp;c<br>
+<a href="#Counter">Counter</a>({'b':&nbsp;2,&nbsp;'a':&nbsp;1})</span></dd></dl>
+
+<dl><dt><a name="Counter-__le__"><strong>__le__</strong></a>(self, other)</dt><dd><span class="code">True&nbsp;if&nbsp;all&nbsp;counts&nbsp;in&nbsp;self&nbsp;are&nbsp;a&nbsp;subset&nbsp;of&nbsp;those&nbsp;in&nbsp;other.</span></dd></dl>
+
+<dl><dt><a name="Counter-__lt__"><strong>__lt__</strong></a>(self, other)</dt><dd><span class="code">True&nbsp;if&nbsp;all&nbsp;counts&nbsp;in&nbsp;self&nbsp;are&nbsp;a&nbsp;proper&nbsp;subset&nbsp;of&nbsp;those&nbsp;in&nbsp;other.</span></dd></dl>
+
+<dl><dt><a name="Counter-__missing__"><strong>__missing__</strong></a>(self, key)</dt><dd><span class="code">The&nbsp;count&nbsp;of&nbsp;elements&nbsp;not&nbsp;in&nbsp;the&nbsp;<a href="#Counter">Counter</a>&nbsp;is&nbsp;zero.</span></dd></dl>
+
+<dl><dt><a name="Counter-__ne__"><strong>__ne__</strong></a>(self, other)</dt><dd><span class="code">True&nbsp;if&nbsp;any&nbsp;counts&nbsp;disagree.&nbsp;Missing&nbsp;counts&nbsp;are&nbsp;treated&nbsp;as&nbsp;zero.</span></dd></dl>
+
+<dl><dt><a name="Counter-__neg__"><strong>__neg__</strong></a>(self)</dt><dd><span class="code">Subtracts&nbsp;from&nbsp;an&nbsp;empty&nbsp;counter.&nbsp;&nbsp;Strips&nbsp;positive&nbsp;and&nbsp;zero&nbsp;counts,<br>
+and&nbsp;flips&nbsp;the&nbsp;sign&nbsp;on&nbsp;negative&nbsp;counts.</span></dd></dl>
+
+<dl><dt><a name="Counter-__or__"><strong>__or__</strong></a>(self, other)</dt><dd><span class="code">Union&nbsp;is&nbsp;the&nbsp;maximum&nbsp;of&nbsp;value&nbsp;in&nbsp;either&nbsp;of&nbsp;the&nbsp;input&nbsp;counters.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;<a href="#Counter">Counter</a>('abbb')&nbsp;|&nbsp;<a href="#Counter">Counter</a>('bcc')<br>
+<a href="#Counter">Counter</a>({'b':&nbsp;3,&nbsp;'c':&nbsp;2,&nbsp;'a':&nbsp;1})</span></dd></dl>
+
+<dl><dt><a name="Counter-__pos__"><strong>__pos__</strong></a>(self)</dt><dd><span class="code">Adds&nbsp;an&nbsp;empty&nbsp;counter,&nbsp;effectively&nbsp;stripping&nbsp;negative&nbsp;and&nbsp;zero&nbsp;counts</span></dd></dl>
+
+<dl><dt><a name="Counter-__reduce__"><strong>__reduce__</strong></a>(self)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="Counter-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Counter-__sub__"><strong>__sub__</strong></a>(self, other)</dt><dd><span class="code">Subtract&nbsp;count,&nbsp;but&nbsp;keep&nbsp;only&nbsp;results&nbsp;with&nbsp;positive&nbsp;counts.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;<a href="#Counter">Counter</a>('abbbc')&nbsp;-&nbsp;<a href="#Counter">Counter</a>('bccd')<br>
+<a href="#Counter">Counter</a>({'b':&nbsp;2,&nbsp;'a':&nbsp;1})</span></dd></dl>
+
+<dl><dt><a name="Counter-copy"><strong>copy</strong></a>(self)</dt><dd><span class="code">Return&nbsp;a&nbsp;shallow&nbsp;copy.</span></dd></dl>
+
+<dl><dt><a name="Counter-elements"><strong>elements</strong></a>(self)</dt><dd><span class="code">Iterator&nbsp;over&nbsp;elements&nbsp;repeating&nbsp;each&nbsp;as&nbsp;many&nbsp;times&nbsp;as&nbsp;its&nbsp;count.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>('ABCABC')<br>
+&gt;&gt;&gt;&nbsp;sorted(c.<a href="#Counter-elements">elements</a>())<br>
+['A',&nbsp;'A',&nbsp;'B',&nbsp;'B',&nbsp;'C',&nbsp;'C']<br>
+&nbsp;<br>
+#&nbsp;Knuth's&nbsp;example&nbsp;for&nbsp;prime&nbsp;factors&nbsp;of&nbsp;1836:&nbsp;&nbsp;2**2&nbsp;*&nbsp;3**3&nbsp;*&nbsp;17**1<br>
+&gt;&gt;&gt;&nbsp;import&nbsp;math<br>
+&gt;&gt;&gt;&nbsp;prime_factors&nbsp;=&nbsp;<a href="#Counter">Counter</a>({2:&nbsp;2,&nbsp;3:&nbsp;3,&nbsp;17:&nbsp;1})<br>
+&gt;&gt;&gt;&nbsp;math.prod(prime_factors.<a href="#Counter-elements">elements</a>())<br>
+1836<br>
+&nbsp;<br>
+Note,&nbsp;if&nbsp;an&nbsp;element's&nbsp;count&nbsp;has&nbsp;been&nbsp;set&nbsp;to&nbsp;zero&nbsp;or&nbsp;is&nbsp;a&nbsp;negative<br>
+number,&nbsp;<a href="#Counter-elements">elements</a>()&nbsp;will&nbsp;ignore&nbsp;it.</span></dd></dl>
+
+<dl><dt><a name="Counter-most_common"><strong>most_common</strong></a>(self, n=None)</dt><dd><span class="code">List&nbsp;the&nbsp;n&nbsp;most&nbsp;common&nbsp;elements&nbsp;and&nbsp;their&nbsp;counts&nbsp;from&nbsp;the&nbsp;most<br>
+common&nbsp;to&nbsp;the&nbsp;least.&nbsp;&nbsp;If&nbsp;n&nbsp;is&nbsp;None,&nbsp;then&nbsp;list&nbsp;all&nbsp;element&nbsp;counts.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;<a href="#Counter">Counter</a>('abracadabra').<a href="#Counter-most_common">most_common</a>(3)<br>
+[('a',&nbsp;5),&nbsp;('b',&nbsp;2),&nbsp;('r',&nbsp;2)]</span></dd></dl>
+
+<dl><dt><a name="Counter-subtract"><strong>subtract</strong></a>(self, iterable=None, /, **kwds)</dt><dd><span class="code">Like&nbsp;<a href="builtins.html#dict">dict</a>.<a href="#Counter-update">update</a>()&nbsp;but&nbsp;subtracts&nbsp;counts&nbsp;instead&nbsp;of&nbsp;replacing&nbsp;them.<br>
+Counts&nbsp;can&nbsp;be&nbsp;reduced&nbsp;below&nbsp;zero.&nbsp;&nbsp;Both&nbsp;the&nbsp;inputs&nbsp;and&nbsp;outputs&nbsp;are<br>
+allowed&nbsp;to&nbsp;contain&nbsp;zero&nbsp;and&nbsp;negative&nbsp;counts.<br>
+&nbsp;<br>
+Source&nbsp;can&nbsp;be&nbsp;an&nbsp;iterable,&nbsp;a&nbsp;dictionary,&nbsp;or&nbsp;another&nbsp;<a href="#Counter">Counter</a>&nbsp;instance.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>('which')<br>
+&gt;&gt;&gt;&nbsp;c.<a href="#Counter-subtract">subtract</a>('witch')&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;subtract&nbsp;elements&nbsp;from&nbsp;another&nbsp;iterable<br>
+&gt;&gt;&gt;&nbsp;c.<a href="#Counter-subtract">subtract</a>(<a href="#Counter">Counter</a>('watch'))&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;subtract&nbsp;elements&nbsp;from&nbsp;another&nbsp;counter<br>
+&gt;&gt;&gt;&nbsp;c['h']&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;2&nbsp;in&nbsp;which,&nbsp;minus&nbsp;1&nbsp;in&nbsp;witch,&nbsp;minus&nbsp;1&nbsp;in&nbsp;watch<br>
+0<br>
+&gt;&gt;&gt;&nbsp;c['w']&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;1&nbsp;in&nbsp;which,&nbsp;minus&nbsp;1&nbsp;in&nbsp;witch,&nbsp;minus&nbsp;1&nbsp;in&nbsp;watch<br>
+-1</span></dd></dl>
+
+<dl><dt><a name="Counter-total"><strong>total</strong></a>(self)</dt><dd><span class="code">Sum&nbsp;of&nbsp;the&nbsp;counts</span></dd></dl>
+
+<dl><dt><a name="Counter-update"><strong>update</strong></a>(self, iterable=None, /, **kwds)</dt><dd><span class="code">Like&nbsp;<a href="builtins.html#dict">dict</a>.<a href="#Counter-update">update</a>()&nbsp;but&nbsp;add&nbsp;counts&nbsp;instead&nbsp;of&nbsp;replacing&nbsp;them.<br>
+&nbsp;<br>
+Source&nbsp;can&nbsp;be&nbsp;an&nbsp;iterable,&nbsp;a&nbsp;dictionary,&nbsp;or&nbsp;another&nbsp;<a href="#Counter">Counter</a>&nbsp;instance.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;c&nbsp;=&nbsp;<a href="#Counter">Counter</a>('which')<br>
+&gt;&gt;&gt;&nbsp;c.<a href="#Counter-update">update</a>('witch')&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;add&nbsp;elements&nbsp;from&nbsp;another&nbsp;iterable<br>
+&gt;&gt;&gt;&nbsp;d&nbsp;=&nbsp;<a href="#Counter">Counter</a>('watch')<br>
+&gt;&gt;&gt;&nbsp;c.<a href="#Counter-update">update</a>(d)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;add&nbsp;elements&nbsp;from&nbsp;another&nbsp;counter<br>
+&gt;&gt;&gt;&nbsp;c['h']&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;four&nbsp;'h'&nbsp;in&nbsp;which,&nbsp;witch,&nbsp;and&nbsp;watch<br>
+4</span></dd></dl>
+
+<hr>
+Class methods defined here:<br>
+<dl><dt><a name="Counter-fromkeys"><strong>fromkeys</strong></a>(iterable, v=None)</dt><dd><span class="code">Create&nbsp;a&nbsp;new&nbsp;dictionary&nbsp;with&nbsp;keys&nbsp;from&nbsp;iterable&nbsp;and&nbsp;values&nbsp;set&nbsp;to&nbsp;value.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="Counter-__contains__"><strong>__contains__</strong></a>(self, key, /)</dt><dd><span class="code">True&nbsp;if&nbsp;the&nbsp;dictionary&nbsp;has&nbsp;the&nbsp;specified&nbsp;key,&nbsp;else&nbsp;False.</span></dd></dl>
+
+<dl><dt><a name="Counter-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="Counter-__getitem__"><strong>__getitem__</strong></a>(...)</dt><dd><span class="code">x.<a href="#Counter-__getitem__">__getitem__</a>(y)&nbsp;&lt;==&gt;&nbsp;x[y]</span></dd></dl>
+
+<dl><dt><a name="Counter-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="Counter-__len__"><strong>__len__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;len(self).</span></dd></dl>
+
+<dl><dt><a name="Counter-__reversed__"><strong>__reversed__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;reverse&nbsp;iterator&nbsp;over&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;keys.</span></dd></dl>
+
+<dl><dt><a name="Counter-__ror__"><strong>__ror__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;value|self.</span></dd></dl>
+
+<dl><dt><a name="Counter-__setitem__"><strong>__setitem__</strong></a>(self, key, value, /)</dt><dd><span class="code">Set&nbsp;self[key]&nbsp;to&nbsp;value.</span></dd></dl>
+
+<dl><dt><a name="Counter-__sizeof__"><strong>__sizeof__</strong></a>(...)</dt><dd><span class="code">D.<a href="#Counter-__sizeof__">__sizeof__</a>()&nbsp;-&gt;&nbsp;size&nbsp;of&nbsp;D&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes</span></dd></dl>
+
+<dl><dt><a name="Counter-clear"><strong>clear</strong></a>(...)</dt><dd><span class="code">D.<a href="#Counter-clear">clear</a>()&nbsp;-&gt;&nbsp;None.&nbsp;&nbsp;Remove&nbsp;all&nbsp;items&nbsp;from&nbsp;D.</span></dd></dl>
+
+<dl><dt><a name="Counter-get"><strong>get</strong></a>(self, key, default=None, /)</dt><dd><span class="code">Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<dl><dt><a name="Counter-items"><strong>items</strong></a>(...)</dt><dd><span class="code">D.<a href="#Counter-items">items</a>()&nbsp;-&gt;&nbsp;a&nbsp;set-like&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;items</span></dd></dl>
+
+<dl><dt><a name="Counter-keys"><strong>keys</strong></a>(...)</dt><dd><span class="code">D.<a href="#Counter-keys">keys</a>()&nbsp;-&gt;&nbsp;a&nbsp;set-like&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;keys</span></dd></dl>
+
+<dl><dt><a name="Counter-pop"><strong>pop</strong></a>(...)</dt><dd><span class="code">D.<a href="#Counter-pop">pop</a>(k[,d])&nbsp;-&gt;&nbsp;v,&nbsp;remove&nbsp;specified&nbsp;key&nbsp;and&nbsp;return&nbsp;the&nbsp;corresponding&nbsp;value.<br>
+&nbsp;<br>
+If&nbsp;the&nbsp;key&nbsp;is&nbsp;not&nbsp;found,&nbsp;return&nbsp;the&nbsp;default&nbsp;if&nbsp;given;&nbsp;otherwise,<br>
+raise&nbsp;a&nbsp;KeyError.</span></dd></dl>
+
+<dl><dt><a name="Counter-popitem"><strong>popitem</strong></a>(self, /)</dt><dd><span class="code">Remove&nbsp;and&nbsp;return&nbsp;a&nbsp;(key,&nbsp;value)&nbsp;pair&nbsp;as&nbsp;a&nbsp;2-tuple.<br>
+&nbsp;<br>
+Pairs&nbsp;are&nbsp;returned&nbsp;in&nbsp;LIFO&nbsp;(last-in,&nbsp;first-out)&nbsp;order.<br>
+Raises&nbsp;KeyError&nbsp;if&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;is&nbsp;empty.</span></dd></dl>
+
+<dl><dt><a name="Counter-setdefault"><strong>setdefault</strong></a>(self, key, default=None, /)</dt><dd><span class="code">Insert&nbsp;key&nbsp;with&nbsp;a&nbsp;value&nbsp;of&nbsp;default&nbsp;if&nbsp;key&nbsp;is&nbsp;not&nbsp;in&nbsp;the&nbsp;dictionary.<br>
+&nbsp;<br>
+Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<dl><dt><a name="Counter-values"><strong>values</strong></a>(...)</dt><dd><span class="code">D.<a href="#Counter-values">values</a>()&nbsp;-&gt;&nbsp;an&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;values</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="Counter-__class_getitem__"><strong>__class_getitem__</strong></a>(...)</dt><dd><span class="code">See&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a></span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="Counter-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#dict">builtins.dict</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="OrderedDict">class <strong>OrderedDict</strong></a>(<a href="builtins.html#dict">builtins.dict</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Dictionary&nbsp;that&nbsp;remembers&nbsp;insertion&nbsp;order<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="collections.html#OrderedDict">OrderedDict</a></dd>
+<dd><a href="builtins.html#dict">builtins.dict</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="OrderedDict-__delitem__"><strong>__delitem__</strong></a>(self, key, /)</dt><dd><span class="code">Delete&nbsp;self[key].</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__eq__"><strong>__eq__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__ge__"><strong>__ge__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;=value.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__gt__"><strong>__gt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;value.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__ior__"><strong>__ior__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self|=value.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__le__"><strong>__le__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;=value.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__lt__"><strong>__lt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;value.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__ne__"><strong>__ne__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self!=value.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__or__"><strong>__or__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self|value.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__reversed__"><strong>__reversed__</strong></a>(...)</dt><dd><span class="code">od.<a href="#OrderedDict-__reversed__">__reversed__</a>()&nbsp;&lt;==&gt;&nbsp;reversed(od)</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__ror__"><strong>__ror__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;value|self.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__setitem__"><strong>__setitem__</strong></a>(self, key, value, /)</dt><dd><span class="code">Set&nbsp;self[key]&nbsp;to&nbsp;value.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__sizeof__"><strong>__sizeof__</strong></a>(...)</dt><dd><span class="code">D.<a href="#OrderedDict-__sizeof__">__sizeof__</a>()&nbsp;-&gt;&nbsp;size&nbsp;of&nbsp;D&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-clear"><strong>clear</strong></a>(...)</dt><dd><span class="code">od.<a href="#OrderedDict-clear">clear</a>()&nbsp;-&gt;&nbsp;None.&nbsp;&nbsp;Remove&nbsp;all&nbsp;items&nbsp;from&nbsp;od.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-copy"><strong>copy</strong></a>(...)</dt><dd><span class="code">od.<a href="#OrderedDict-copy">copy</a>()&nbsp;-&gt;&nbsp;a&nbsp;shallow&nbsp;copy&nbsp;of&nbsp;od</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-items"><strong>items</strong></a>(...)</dt><dd><span class="code">D.<a href="#OrderedDict-items">items</a>()&nbsp;-&gt;&nbsp;a&nbsp;set-like&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;items</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-keys"><strong>keys</strong></a>(...)</dt><dd><span class="code">D.<a href="#OrderedDict-keys">keys</a>()&nbsp;-&gt;&nbsp;a&nbsp;set-like&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;keys</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-move_to_end"><strong>move_to_end</strong></a>(self, /, key, last=True)</dt><dd><span class="code">Move&nbsp;an&nbsp;existing&nbsp;element&nbsp;to&nbsp;the&nbsp;end&nbsp;(or&nbsp;beginning&nbsp;if&nbsp;last&nbsp;is&nbsp;false).<br>
+&nbsp;<br>
+Raise&nbsp;KeyError&nbsp;if&nbsp;the&nbsp;element&nbsp;does&nbsp;not&nbsp;exist.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-pop"><strong>pop</strong></a>(...)</dt><dd><span class="code">od.<a href="#OrderedDict-pop">pop</a>(key[,default])&nbsp;-&gt;&nbsp;v,&nbsp;remove&nbsp;specified&nbsp;key&nbsp;and&nbsp;return&nbsp;the&nbsp;corresponding&nbsp;value.<br>
+&nbsp;<br>
+If&nbsp;the&nbsp;key&nbsp;is&nbsp;not&nbsp;found,&nbsp;return&nbsp;the&nbsp;default&nbsp;if&nbsp;given;&nbsp;otherwise,<br>
+raise&nbsp;a&nbsp;KeyError.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-popitem"><strong>popitem</strong></a>(self, /, last=True)</dt><dd><span class="code">Remove&nbsp;and&nbsp;return&nbsp;a&nbsp;(key,&nbsp;value)&nbsp;pair&nbsp;from&nbsp;the&nbsp;dictionary.<br>
+&nbsp;<br>
+Pairs&nbsp;are&nbsp;returned&nbsp;in&nbsp;LIFO&nbsp;order&nbsp;if&nbsp;last&nbsp;is&nbsp;true&nbsp;or&nbsp;FIFO&nbsp;order&nbsp;if&nbsp;false.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-setdefault"><strong>setdefault</strong></a>(self, /, key, default=None)</dt><dd><span class="code">Insert&nbsp;key&nbsp;with&nbsp;a&nbsp;value&nbsp;of&nbsp;default&nbsp;if&nbsp;key&nbsp;is&nbsp;not&nbsp;in&nbsp;the&nbsp;dictionary.<br>
+&nbsp;<br>
+Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-update"><strong>update</strong></a>(...)</dt><dd><span class="code">D.<a href="#OrderedDict-update">update</a>([E,&nbsp;]**F)&nbsp;-&gt;&nbsp;None.&nbsp;&nbsp;Update&nbsp;D&nbsp;from&nbsp;<a href="builtins.html#dict">dict</a>/iterable&nbsp;E&nbsp;and&nbsp;F.<br>
+If&nbsp;E&nbsp;is&nbsp;present&nbsp;and&nbsp;has&nbsp;a&nbsp;.<a href="#OrderedDict-keys">keys</a>()&nbsp;method,&nbsp;then&nbsp;does:&nbsp;&nbsp;for&nbsp;k&nbsp;in&nbsp;E:&nbsp;D[k]&nbsp;=&nbsp;E[k]<br>
+If&nbsp;E&nbsp;is&nbsp;present&nbsp;and&nbsp;lacks&nbsp;a&nbsp;.<a href="#OrderedDict-keys">keys</a>()&nbsp;method,&nbsp;then&nbsp;does:&nbsp;&nbsp;for&nbsp;k,&nbsp;v&nbsp;in&nbsp;E:&nbsp;D[k]&nbsp;=&nbsp;v<br>
+In&nbsp;either&nbsp;case,&nbsp;this&nbsp;is&nbsp;followed&nbsp;by:&nbsp;for&nbsp;k&nbsp;in&nbsp;F:&nbsp;&nbsp;D[k]&nbsp;=&nbsp;F[k]</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-values"><strong>values</strong></a>(...)</dt><dd><span class="code">D.<a href="#OrderedDict-values">values</a>()&nbsp;-&gt;&nbsp;an&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;values</span></dd></dl>
+
+<hr>
+Class methods defined here:<br>
+<dl><dt><a name="OrderedDict-fromkeys"><strong>fromkeys</strong></a>(iterable, value=None)</dt><dd><span class="code">Create&nbsp;a&nbsp;new&nbsp;ordered&nbsp;dictionary&nbsp;with&nbsp;keys&nbsp;from&nbsp;iterable&nbsp;and&nbsp;values&nbsp;set&nbsp;to&nbsp;value.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="OrderedDict-__contains__"><strong>__contains__</strong></a>(self, key, /)</dt><dd><span class="code">True&nbsp;if&nbsp;the&nbsp;dictionary&nbsp;has&nbsp;the&nbsp;specified&nbsp;key,&nbsp;else&nbsp;False.</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__getitem__"><strong>__getitem__</strong></a>(...)</dt><dd><span class="code">x.<a href="#OrderedDict-__getitem__">__getitem__</a>(y)&nbsp;&lt;==&gt;&nbsp;x[y]</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-__len__"><strong>__len__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;len(self).</span></dd></dl>
+
+<dl><dt><a name="OrderedDict-get"><strong>get</strong></a>(self, key, default=None, /)</dt><dd><span class="code">Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="OrderedDict-__class_getitem__"><strong>__class_getitem__</strong></a>(...)</dt><dd><span class="code">See&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a></span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="OrderedDict-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#dict">builtins.dict</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="UserDict">class <strong>UserDict</strong></a>(<a href="collections.abc.html#MutableMapping">collections.abc.MutableMapping</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#UserDict">UserDict</a>(<a href="builtins.html#dict">dict</a>=None,&nbsp;/,&nbsp;**kwargs)<br>
+&nbsp;<br>
+<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="collections.html#UserDict">UserDict</a></dd>
+<dd><a href="collections.abc.html#MutableMapping">collections.abc.MutableMapping</a></dd>
+<dd><a href="collections.abc.html#Mapping">collections.abc.Mapping</a></dd>
+<dd><a href="collections.abc.html#Collection">collections.abc.Collection</a></dd>
+<dd><a href="collections.abc.html#Sized">collections.abc.Sized</a></dd>
+<dd><a href="collections.abc.html#Iterable">collections.abc.Iterable</a></dd>
+<dd><a href="collections.abc.html#Container">collections.abc.Container</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="UserDict-__contains__"><strong>__contains__</strong></a>(self, key)</dt><dd><span class="code">#&nbsp;Modify&nbsp;__contains__&nbsp;to&nbsp;work&nbsp;correctly&nbsp;when&nbsp;__missing__&nbsp;is&nbsp;present</span></dd></dl>
+
+<dl><dt><a name="UserDict-__copy__"><strong>__copy__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserDict-__delitem__"><strong>__delitem__</strong></a>(self, key)</dt></dl>
+
+<dl><dt><a name="UserDict-__getitem__"><strong>__getitem__</strong></a>(self, key)</dt></dl>
+
+<dl><dt><a name="UserDict-__init__"><strong>__init__</strong></a>(self, dict=None, /, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="UserDict-__ior__"><strong>__ior__</strong></a>(self, other)</dt></dl>
+
+<dl><dt><a name="UserDict-__iter__"><strong>__iter__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserDict-__len__"><strong>__len__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserDict-__or__"><strong>__or__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self|value.</span></dd></dl>
+
+<dl><dt><a name="UserDict-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="UserDict-__ror__"><strong>__ror__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;value|self.</span></dd></dl>
+
+<dl><dt><a name="UserDict-__setitem__"><strong>__setitem__</strong></a>(self, key, item)</dt></dl>
+
+<dl><dt><a name="UserDict-copy"><strong>copy</strong></a>(self)</dt></dl>
+
+<hr>
+Class methods defined here:<br>
+<dl><dt><a name="UserDict-fromkeys"><strong>fromkeys</strong></a>(iterable, value=None)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Methods inherited from <a href="collections.abc.html#MutableMapping">collections.abc.MutableMapping</a>:<br>
+<dl><dt><a name="UserDict-clear"><strong>clear</strong></a>(self)</dt><dd><span class="code">D.<a href="#UserDict-clear">clear</a>()&nbsp;-&gt;&nbsp;None.&nbsp;&nbsp;Remove&nbsp;all&nbsp;items&nbsp;from&nbsp;D.</span></dd></dl>
+
+<dl><dt><a name="UserDict-pop"><strong>pop</strong></a>(self, key, default=&lt;object object at 0x104bf8170&gt;)</dt><dd><span class="code">D.<a href="#UserDict-pop">pop</a>(k[,d])&nbsp;-&gt;&nbsp;v,&nbsp;remove&nbsp;specified&nbsp;key&nbsp;and&nbsp;return&nbsp;the&nbsp;corresponding&nbsp;value.<br>
+If&nbsp;key&nbsp;is&nbsp;not&nbsp;found,&nbsp;d&nbsp;is&nbsp;returned&nbsp;if&nbsp;given,&nbsp;otherwise&nbsp;KeyError&nbsp;is&nbsp;raised.</span></dd></dl>
+
+<dl><dt><a name="UserDict-popitem"><strong>popitem</strong></a>(self)</dt><dd><span class="code">D.<a href="#UserDict-popitem">popitem</a>()&nbsp;-&gt;&nbsp;(k,&nbsp;v),&nbsp;remove&nbsp;and&nbsp;return&nbsp;some&nbsp;(key,&nbsp;value)&nbsp;pair<br>
+as&nbsp;a&nbsp;2-tuple;&nbsp;but&nbsp;raise&nbsp;KeyError&nbsp;if&nbsp;D&nbsp;is&nbsp;empty.</span></dd></dl>
+
+<dl><dt><a name="UserDict-setdefault"><strong>setdefault</strong></a>(self, key, default=None)</dt><dd><span class="code">D.<a href="#UserDict-setdefault">setdefault</a>(k[,d])&nbsp;-&gt;&nbsp;D.<a href="#UserDict-get">get</a>(k,d),&nbsp;also&nbsp;set&nbsp;D[k]=d&nbsp;if&nbsp;k&nbsp;not&nbsp;in&nbsp;D</span></dd></dl>
+
+<dl><dt><a name="UserDict-update"><strong>update</strong></a>(self, other=(), /, **kwds)</dt><dd><span class="code">D.<a href="#UserDict-update">update</a>([E,&nbsp;]**F)&nbsp;-&gt;&nbsp;None.&nbsp;&nbsp;Update&nbsp;D&nbsp;from&nbsp;mapping/iterable&nbsp;E&nbsp;and&nbsp;F.<br>
+If&nbsp;E&nbsp;present&nbsp;and&nbsp;has&nbsp;a&nbsp;.<a href="#UserDict-keys">keys</a>()&nbsp;method,&nbsp;does:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;k&nbsp;in&nbsp;E:&nbsp;D[k]&nbsp;=&nbsp;E[k]<br>
+If&nbsp;E&nbsp;present&nbsp;and&nbsp;lacks&nbsp;.<a href="#UserDict-keys">keys</a>()&nbsp;method,&nbsp;does:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(k,&nbsp;v)&nbsp;in&nbsp;E:&nbsp;D[k]&nbsp;=&nbsp;v<br>
+In&nbsp;either&nbsp;case,&nbsp;this&nbsp;is&nbsp;followed&nbsp;by:&nbsp;for&nbsp;k,&nbsp;v&nbsp;in&nbsp;F.<a href="#UserDict-items">items</a>():&nbsp;D[k]&nbsp;=&nbsp;v</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="collections.abc.html#Mapping">collections.abc.Mapping</a>:<br>
+<dl><dt><a name="UserDict-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="UserDict-get"><strong>get</strong></a>(self, key, default=None)</dt><dd><span class="code">D.<a href="#UserDict-get">get</a>(k[,d])&nbsp;-&gt;&nbsp;D[k]&nbsp;if&nbsp;k&nbsp;in&nbsp;D,&nbsp;else&nbsp;d.&nbsp;&nbsp;d&nbsp;defaults&nbsp;to&nbsp;None.</span></dd></dl>
+
+<dl><dt><a name="UserDict-items"><strong>items</strong></a>(self)</dt><dd><span class="code">D.<a href="#UserDict-items">items</a>()&nbsp;-&gt;&nbsp;a&nbsp;set-like&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;items</span></dd></dl>
+
+<dl><dt><a name="UserDict-keys"><strong>keys</strong></a>(self)</dt><dd><span class="code">D.<a href="#UserDict-keys">keys</a>()&nbsp;-&gt;&nbsp;a&nbsp;set-like&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;keys</span></dd></dl>
+
+<dl><dt><a name="UserDict-values"><strong>values</strong></a>(self)</dt><dd><span class="code">D.<a href="#UserDict-values">values</a>()&nbsp;-&gt;&nbsp;an&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;values</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="collections.abc.html#Mapping">collections.abc.Mapping</a>:<br>
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+<dl><dt><strong>__reversed__</strong> = None</dl>
+
+<hr>
+Class methods inherited from <a href="collections.abc.html#Collection">collections.abc.Collection</a>:<br>
+<dl><dt><a name="UserDict-__subclasshook__"><strong>__subclasshook__</strong></a>(C)</dt><dd><span class="code">Abstract&nbsp;classes&nbsp;can&nbsp;override&nbsp;this&nbsp;to&nbsp;customize&nbsp;issubclass().<br>
+&nbsp;<br>
+This&nbsp;is&nbsp;invoked&nbsp;early&nbsp;on&nbsp;by&nbsp;abc.ABCMeta.__subclasscheck__().<br>
+It&nbsp;should&nbsp;return&nbsp;True,&nbsp;False&nbsp;or&nbsp;NotImplemented.&nbsp;&nbsp;If&nbsp;it&nbsp;returns<br>
+NotImplemented,&nbsp;the&nbsp;normal&nbsp;algorithm&nbsp;is&nbsp;used.&nbsp;&nbsp;Otherwise,&nbsp;it<br>
+overrides&nbsp;the&nbsp;normal&nbsp;algorithm&nbsp;(and&nbsp;the&nbsp;outcome&nbsp;is&nbsp;cached).</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="collections.abc.html#Iterable">collections.abc.Iterable</a>:<br>
+<dl><dt><a name="UserDict-__class_getitem__"><strong>__class_getitem__</strong></a> = GenericAlias(...)</dt><dd><span class="code">Represent&nbsp;a&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a>&nbsp;generic&nbsp;type<br>
+&nbsp;<br>
+E.g.&nbsp;for&nbsp;t&nbsp;=&nbsp;list[int],&nbsp;t.__origin__&nbsp;is&nbsp;list&nbsp;and&nbsp;t.__args__&nbsp;is&nbsp;(int,).</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="UserList">class <strong>UserList</strong></a>(<a href="collections.abc.html#MutableSequence">collections.abc.MutableSequence</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#UserList">UserList</a>(initlist=None)<br>
+&nbsp;<br>
+A&nbsp;more&nbsp;or&nbsp;less&nbsp;complete&nbsp;user-defined&nbsp;wrapper&nbsp;around&nbsp;list&nbsp;objects.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="collections.html#UserList">UserList</a></dd>
+<dd><a href="collections.abc.html#MutableSequence">collections.abc.MutableSequence</a></dd>
+<dd><a href="collections.abc.html#Sequence">collections.abc.Sequence</a></dd>
+<dd><a href="collections.abc.html#Reversible">collections.abc.Reversible</a></dd>
+<dd><a href="collections.abc.html#Collection">collections.abc.Collection</a></dd>
+<dd><a href="collections.abc.html#Sized">collections.abc.Sized</a></dd>
+<dd><a href="collections.abc.html#Iterable">collections.abc.Iterable</a></dd>
+<dd><a href="collections.abc.html#Container">collections.abc.Container</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="UserList-__add__"><strong>__add__</strong></a>(self, other)</dt></dl>
+
+<dl><dt><a name="UserList-__contains__"><strong>__contains__</strong></a>(self, item)</dt></dl>
+
+<dl><dt><a name="UserList-__copy__"><strong>__copy__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserList-__delitem__"><strong>__delitem__</strong></a>(self, i)</dt></dl>
+
+<dl><dt><a name="UserList-__eq__"><strong>__eq__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="UserList-__ge__"><strong>__ge__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self&gt;=value.</span></dd></dl>
+
+<dl><dt><a name="UserList-__getitem__"><strong>__getitem__</strong></a>(self, i)</dt></dl>
+
+<dl><dt><a name="UserList-__gt__"><strong>__gt__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self&gt;value.</span></dd></dl>
+
+<dl><dt><a name="UserList-__iadd__"><strong>__iadd__</strong></a>(self, other)</dt></dl>
+
+<dl><dt><a name="UserList-__imul__"><strong>__imul__</strong></a>(self, n)</dt></dl>
+
+<dl><dt><a name="UserList-__init__"><strong>__init__</strong></a>(self, initlist=None)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="UserList-__le__"><strong>__le__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self&lt;=value.</span></dd></dl>
+
+<dl><dt><a name="UserList-__len__"><strong>__len__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserList-__lt__"><strong>__lt__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self&lt;value.</span></dd></dl>
+
+<dl><dt><a name="UserList-__mul__"><strong>__mul__</strong></a>(self, n)</dt></dl>
+
+<dl><dt><a name="UserList-__radd__"><strong>__radd__</strong></a>(self, other)</dt></dl>
+
+<dl><dt><a name="UserList-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="UserList-__rmul__"><strong>__rmul__</strong></a> = <a href="#UserList-__mul__">__mul__</a>(self, n)</dt></dl>
+
+<dl><dt><a name="UserList-__setitem__"><strong>__setitem__</strong></a>(self, i, item)</dt></dl>
+
+<dl><dt><a name="UserList-append"><strong>append</strong></a>(self, item)</dt><dd><span class="code">S.<a href="#UserList-append">append</a>(value)&nbsp;--&nbsp;append&nbsp;value&nbsp;to&nbsp;the&nbsp;end&nbsp;of&nbsp;the&nbsp;sequence</span></dd></dl>
+
+<dl><dt><a name="UserList-clear"><strong>clear</strong></a>(self)</dt><dd><span class="code">S.<a href="#UserList-clear">clear</a>()&nbsp;-&gt;&nbsp;None&nbsp;--&nbsp;remove&nbsp;all&nbsp;items&nbsp;from&nbsp;S</span></dd></dl>
+
+<dl><dt><a name="UserList-copy"><strong>copy</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserList-count"><strong>count</strong></a>(self, item)</dt><dd><span class="code">S.<a href="#UserList-count">count</a>(value)&nbsp;-&gt;&nbsp;integer&nbsp;--&nbsp;return&nbsp;number&nbsp;of&nbsp;occurrences&nbsp;of&nbsp;value</span></dd></dl>
+
+<dl><dt><a name="UserList-extend"><strong>extend</strong></a>(self, other)</dt><dd><span class="code">S.<a href="#UserList-extend">extend</a>(iterable)&nbsp;--&nbsp;extend&nbsp;sequence&nbsp;by&nbsp;appending&nbsp;elements&nbsp;from&nbsp;the&nbsp;iterable</span></dd></dl>
+
+<dl><dt><a name="UserList-index"><strong>index</strong></a>(self, item, *args)</dt><dd><span class="code">S.<a href="#UserList-index">index</a>(value,&nbsp;[start,&nbsp;[stop]])&nbsp;-&gt;&nbsp;integer&nbsp;--&nbsp;return&nbsp;first&nbsp;index&nbsp;of&nbsp;value.<br>
+Raises&nbsp;ValueError&nbsp;if&nbsp;the&nbsp;value&nbsp;is&nbsp;not&nbsp;present.<br>
+&nbsp;<br>
+Supporting&nbsp;start&nbsp;and&nbsp;stop&nbsp;arguments&nbsp;is&nbsp;optional,&nbsp;but<br>
+recommended.</span></dd></dl>
+
+<dl><dt><a name="UserList-insert"><strong>insert</strong></a>(self, i, item)</dt><dd><span class="code">S.<a href="#UserList-insert">insert</a>(index,&nbsp;value)&nbsp;--&nbsp;insert&nbsp;value&nbsp;before&nbsp;index</span></dd></dl>
+
+<dl><dt><a name="UserList-pop"><strong>pop</strong></a>(self, i=-1)</dt><dd><span class="code">S.<a href="#UserList-pop">pop</a>([index])&nbsp;-&gt;&nbsp;item&nbsp;--&nbsp;remove&nbsp;and&nbsp;return&nbsp;item&nbsp;at&nbsp;index&nbsp;(default&nbsp;last).<br>
+Raise&nbsp;IndexError&nbsp;if&nbsp;list&nbsp;is&nbsp;empty&nbsp;or&nbsp;index&nbsp;is&nbsp;out&nbsp;of&nbsp;range.</span></dd></dl>
+
+<dl><dt><a name="UserList-remove"><strong>remove</strong></a>(self, item)</dt><dd><span class="code">S.<a href="#UserList-remove">remove</a>(value)&nbsp;--&nbsp;remove&nbsp;first&nbsp;occurrence&nbsp;of&nbsp;value.<br>
+Raise&nbsp;ValueError&nbsp;if&nbsp;the&nbsp;value&nbsp;is&nbsp;not&nbsp;present.</span></dd></dl>
+
+<dl><dt><a name="UserList-reverse"><strong>reverse</strong></a>(self)</dt><dd><span class="code">S.<a href="#UserList-reverse">reverse</a>()&nbsp;--&nbsp;reverse&nbsp;*IN&nbsp;PLACE*</span></dd></dl>
+
+<dl><dt><a name="UserList-sort"><strong>sort</strong></a>(self, /, *args, **kwds)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+<hr>
+Methods inherited from <a href="collections.abc.html#Sequence">collections.abc.Sequence</a>:<br>
+<dl><dt><a name="UserList-__iter__"><strong>__iter__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserList-__reversed__"><strong>__reversed__</strong></a>(self)</dt></dl>
+
+<hr>
+Class methods inherited from <a href="collections.abc.html#Reversible">collections.abc.Reversible</a>:<br>
+<dl><dt><a name="UserList-__subclasshook__"><strong>__subclasshook__</strong></a>(C)</dt><dd><span class="code">Abstract&nbsp;classes&nbsp;can&nbsp;override&nbsp;this&nbsp;to&nbsp;customize&nbsp;issubclass().<br>
+&nbsp;<br>
+This&nbsp;is&nbsp;invoked&nbsp;early&nbsp;on&nbsp;by&nbsp;abc.ABCMeta.__subclasscheck__().<br>
+It&nbsp;should&nbsp;return&nbsp;True,&nbsp;False&nbsp;or&nbsp;NotImplemented.&nbsp;&nbsp;If&nbsp;it&nbsp;returns<br>
+NotImplemented,&nbsp;the&nbsp;normal&nbsp;algorithm&nbsp;is&nbsp;used.&nbsp;&nbsp;Otherwise,&nbsp;it<br>
+overrides&nbsp;the&nbsp;normal&nbsp;algorithm&nbsp;(and&nbsp;the&nbsp;outcome&nbsp;is&nbsp;cached).</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="collections.abc.html#Iterable">collections.abc.Iterable</a>:<br>
+<dl><dt><a name="UserList-__class_getitem__"><strong>__class_getitem__</strong></a> = GenericAlias(...)</dt><dd><span class="code">Represent&nbsp;a&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a>&nbsp;generic&nbsp;type<br>
+&nbsp;<br>
+E.g.&nbsp;for&nbsp;t&nbsp;=&nbsp;list[int],&nbsp;t.__origin__&nbsp;is&nbsp;list&nbsp;and&nbsp;t.__args__&nbsp;is&nbsp;(int,).</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="UserString">class <strong>UserString</strong></a>(<a href="collections.abc.html#Sequence">collections.abc.Sequence</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#UserString">UserString</a>(seq)<br>
+&nbsp;<br>
+<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="collections.html#UserString">UserString</a></dd>
+<dd><a href="collections.abc.html#Sequence">collections.abc.Sequence</a></dd>
+<dd><a href="collections.abc.html#Reversible">collections.abc.Reversible</a></dd>
+<dd><a href="collections.abc.html#Collection">collections.abc.Collection</a></dd>
+<dd><a href="collections.abc.html#Sized">collections.abc.Sized</a></dd>
+<dd><a href="collections.abc.html#Iterable">collections.abc.Iterable</a></dd>
+<dd><a href="collections.abc.html#Container">collections.abc.Container</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="UserString-__add__"><strong>__add__</strong></a>(self, other)</dt></dl>
+
+<dl><dt><a name="UserString-__complex__"><strong>__complex__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-__contains__"><strong>__contains__</strong></a>(self, char)</dt></dl>
+
+<dl><dt><a name="UserString-__eq__"><strong>__eq__</strong></a>(self, string)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="UserString-__float__"><strong>__float__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-__ge__"><strong>__ge__</strong></a>(self, string)</dt><dd><span class="code">Return&nbsp;self&gt;=value.</span></dd></dl>
+
+<dl><dt><a name="UserString-__getitem__"><strong>__getitem__</strong></a>(self, index)</dt></dl>
+
+<dl><dt><a name="UserString-__getnewargs__"><strong>__getnewargs__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-__gt__"><strong>__gt__</strong></a>(self, string)</dt><dd><span class="code">Return&nbsp;self&gt;value.</span></dd></dl>
+
+<dl><dt><a name="UserString-__hash__"><strong>__hash__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;hash(self).</span></dd></dl>
+
+<dl><dt><a name="UserString-__init__"><strong>__init__</strong></a>(self, seq)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="UserString-__int__"><strong>__int__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-__le__"><strong>__le__</strong></a>(self, string)</dt><dd><span class="code">Return&nbsp;self&lt;=value.</span></dd></dl>
+
+<dl><dt><a name="UserString-__len__"><strong>__len__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-__lt__"><strong>__lt__</strong></a>(self, string)</dt><dd><span class="code">Return&nbsp;self&lt;value.</span></dd></dl>
+
+<dl><dt><a name="UserString-__mod__"><strong>__mod__</strong></a>(self, args)</dt></dl>
+
+<dl><dt><a name="UserString-__mul__"><strong>__mul__</strong></a>(self, n)</dt></dl>
+
+<dl><dt><a name="UserString-__radd__"><strong>__radd__</strong></a>(self, other)</dt></dl>
+
+<dl><dt><a name="UserString-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="UserString-__rmod__"><strong>__rmod__</strong></a>(self, template)</dt></dl>
+
+<dl><dt><a name="UserString-__rmul__"><strong>__rmul__</strong></a> = <a href="#UserString-__mul__">__mul__</a>(self, n)</dt></dl>
+
+<dl><dt><a name="UserString-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<dl><dt><a name="UserString-capitalize"><strong>capitalize</strong></a>(self)</dt><dd><span class="code">#&nbsp;the&nbsp;following&nbsp;methods&nbsp;are&nbsp;defined&nbsp;in&nbsp;alphabetical&nbsp;order:</span></dd></dl>
+
+<dl><dt><a name="UserString-casefold"><strong>casefold</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-center"><strong>center</strong></a>(self, width, *args)</dt></dl>
+
+<dl><dt><a name="UserString-count"><strong>count</strong></a>(self, sub, start=0, end=9223372036854775807)</dt><dd><span class="code">S.<a href="#UserString-count">count</a>(value)&nbsp;-&gt;&nbsp;integer&nbsp;--&nbsp;return&nbsp;number&nbsp;of&nbsp;occurrences&nbsp;of&nbsp;value</span></dd></dl>
+
+<dl><dt><a name="UserString-encode"><strong>encode</strong></a>(self, encoding='utf-8', errors='strict')</dt></dl>
+
+<dl><dt><a name="UserString-endswith"><strong>endswith</strong></a>(self, suffix, start=0, end=9223372036854775807)</dt></dl>
+
+<dl><dt><a name="UserString-expandtabs"><strong>expandtabs</strong></a>(self, tabsize=8)</dt></dl>
+
+<dl><dt><a name="UserString-find"><strong>find</strong></a>(self, sub, start=0, end=9223372036854775807)</dt></dl>
+
+<dl><dt><a name="UserString-format"><strong>format</strong></a>(self, /, *args, **kwds)</dt></dl>
+
+<dl><dt><a name="UserString-format_map"><strong>format_map</strong></a>(self, mapping)</dt></dl>
+
+<dl><dt><a name="UserString-index"><strong>index</strong></a>(self, sub, start=0, end=9223372036854775807)</dt><dd><span class="code">S.<a href="#UserString-index">index</a>(value,&nbsp;[start,&nbsp;[stop]])&nbsp;-&gt;&nbsp;integer&nbsp;--&nbsp;return&nbsp;first&nbsp;index&nbsp;of&nbsp;value.<br>
+Raises&nbsp;ValueError&nbsp;if&nbsp;the&nbsp;value&nbsp;is&nbsp;not&nbsp;present.<br>
+&nbsp;<br>
+Supporting&nbsp;start&nbsp;and&nbsp;stop&nbsp;arguments&nbsp;is&nbsp;optional,&nbsp;but<br>
+recommended.</span></dd></dl>
+
+<dl><dt><a name="UserString-isalnum"><strong>isalnum</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-isalpha"><strong>isalpha</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-isascii"><strong>isascii</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-isdecimal"><strong>isdecimal</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-isdigit"><strong>isdigit</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-isidentifier"><strong>isidentifier</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-islower"><strong>islower</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-isnumeric"><strong>isnumeric</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-isprintable"><strong>isprintable</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-isspace"><strong>isspace</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-istitle"><strong>istitle</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-isupper"><strong>isupper</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-join"><strong>join</strong></a>(self, seq)</dt></dl>
+
+<dl><dt><a name="UserString-ljust"><strong>ljust</strong></a>(self, width, *args)</dt></dl>
+
+<dl><dt><a name="UserString-lower"><strong>lower</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-lstrip"><strong>lstrip</strong></a>(self, chars=None)</dt></dl>
+
+<dl><dt><a name="UserString-partition"><strong>partition</strong></a>(self, sep)</dt></dl>
+
+<dl><dt><a name="UserString-removeprefix"><strong>removeprefix</strong></a>(self, prefix, /)</dt></dl>
+
+<dl><dt><a name="UserString-removesuffix"><strong>removesuffix</strong></a>(self, suffix, /)</dt></dl>
+
+<dl><dt><a name="UserString-replace"><strong>replace</strong></a>(self, old, new, maxsplit=-1)</dt></dl>
+
+<dl><dt><a name="UserString-rfind"><strong>rfind</strong></a>(self, sub, start=0, end=9223372036854775807)</dt></dl>
+
+<dl><dt><a name="UserString-rindex"><strong>rindex</strong></a>(self, sub, start=0, end=9223372036854775807)</dt></dl>
+
+<dl><dt><a name="UserString-rjust"><strong>rjust</strong></a>(self, width, *args)</dt></dl>
+
+<dl><dt><a name="UserString-rpartition"><strong>rpartition</strong></a>(self, sep)</dt></dl>
+
+<dl><dt><a name="UserString-rsplit"><strong>rsplit</strong></a>(self, sep=None, maxsplit=-1)</dt></dl>
+
+<dl><dt><a name="UserString-rstrip"><strong>rstrip</strong></a>(self, chars=None)</dt></dl>
+
+<dl><dt><a name="UserString-split"><strong>split</strong></a>(self, sep=None, maxsplit=-1)</dt></dl>
+
+<dl><dt><a name="UserString-splitlines"><strong>splitlines</strong></a>(self, keepends=False)</dt></dl>
+
+<dl><dt><a name="UserString-startswith"><strong>startswith</strong></a>(self, prefix, start=0, end=9223372036854775807)</dt></dl>
+
+<dl><dt><a name="UserString-strip"><strong>strip</strong></a>(self, chars=None)</dt></dl>
+
+<dl><dt><a name="UserString-swapcase"><strong>swapcase</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-title"><strong>title</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-translate"><strong>translate</strong></a>(self, *args)</dt></dl>
+
+<dl><dt><a name="UserString-upper"><strong>upper</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-zfill"><strong>zfill</strong></a>(self, width)</dt></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="UserString-maketrans"><strong>maketrans</strong></a>(...)</dt><dd><span class="code">Return&nbsp;a&nbsp;translation&nbsp;table&nbsp;usable&nbsp;for&nbsp;str.<a href="#UserString-translate">translate</a>().<br>
+&nbsp;<br>
+If&nbsp;there&nbsp;is&nbsp;only&nbsp;one&nbsp;argument,&nbsp;it&nbsp;must&nbsp;be&nbsp;a&nbsp;dictionary&nbsp;mapping&nbsp;Unicode<br>
+ordinals&nbsp;(integers)&nbsp;or&nbsp;characters&nbsp;to&nbsp;Unicode&nbsp;ordinals,&nbsp;strings&nbsp;or&nbsp;None.<br>
+Character&nbsp;keys&nbsp;will&nbsp;be&nbsp;then&nbsp;converted&nbsp;to&nbsp;ordinals.<br>
+If&nbsp;there&nbsp;are&nbsp;two&nbsp;arguments,&nbsp;they&nbsp;must&nbsp;be&nbsp;strings&nbsp;of&nbsp;equal&nbsp;length,&nbsp;and<br>
+in&nbsp;the&nbsp;resulting&nbsp;dictionary,&nbsp;each&nbsp;character&nbsp;in&nbsp;x&nbsp;will&nbsp;be&nbsp;mapped&nbsp;to&nbsp;the<br>
+character&nbsp;at&nbsp;the&nbsp;same&nbsp;position&nbsp;in&nbsp;y.&nbsp;If&nbsp;there&nbsp;is&nbsp;a&nbsp;third&nbsp;argument,&nbsp;it<br>
+must&nbsp;be&nbsp;a&nbsp;string,&nbsp;whose&nbsp;characters&nbsp;will&nbsp;be&nbsp;mapped&nbsp;to&nbsp;None&nbsp;in&nbsp;the&nbsp;result.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__abstractmethods__</strong> = frozenset()</dl>
+
+<hr>
+Methods inherited from <a href="collections.abc.html#Sequence">collections.abc.Sequence</a>:<br>
+<dl><dt><a name="UserString-__iter__"><strong>__iter__</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="UserString-__reversed__"><strong>__reversed__</strong></a>(self)</dt></dl>
+
+<hr>
+Class methods inherited from <a href="collections.abc.html#Reversible">collections.abc.Reversible</a>:<br>
+<dl><dt><a name="UserString-__subclasshook__"><strong>__subclasshook__</strong></a>(C)</dt><dd><span class="code">Abstract&nbsp;classes&nbsp;can&nbsp;override&nbsp;this&nbsp;to&nbsp;customize&nbsp;issubclass().<br>
+&nbsp;<br>
+This&nbsp;is&nbsp;invoked&nbsp;early&nbsp;on&nbsp;by&nbsp;abc.ABCMeta.__subclasscheck__().<br>
+It&nbsp;should&nbsp;return&nbsp;True,&nbsp;False&nbsp;or&nbsp;NotImplemented.&nbsp;&nbsp;If&nbsp;it&nbsp;returns<br>
+NotImplemented,&nbsp;the&nbsp;normal&nbsp;algorithm&nbsp;is&nbsp;used.&nbsp;&nbsp;Otherwise,&nbsp;it<br>
+overrides&nbsp;the&nbsp;normal&nbsp;algorithm&nbsp;(and&nbsp;the&nbsp;outcome&nbsp;is&nbsp;cached).</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="collections.abc.html#Iterable">collections.abc.Iterable</a>:<br>
+<dl><dt><a name="UserString-__class_getitem__"><strong>__class_getitem__</strong></a> = GenericAlias(...)</dt><dd><span class="code">Represent&nbsp;a&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a>&nbsp;generic&nbsp;type<br>
+&nbsp;<br>
+E.g.&nbsp;for&nbsp;t&nbsp;=&nbsp;list[int],&nbsp;t.__origin__&nbsp;is&nbsp;list&nbsp;and&nbsp;t.__args__&nbsp;is&nbsp;(int,).</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="defaultdict">class <strong>defaultdict</strong></a>(<a href="builtins.html#dict">builtins.dict</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#defaultdict">defaultdict</a>(default_factory=None,&nbsp;/,&nbsp;[...])&nbsp;--&gt;&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;with&nbsp;default&nbsp;factory<br>
+&nbsp;<br>
+The&nbsp;default&nbsp;factory&nbsp;is&nbsp;called&nbsp;without&nbsp;arguments&nbsp;to&nbsp;produce<br>
+a&nbsp;new&nbsp;value&nbsp;when&nbsp;a&nbsp;key&nbsp;is&nbsp;not&nbsp;present,&nbsp;in&nbsp;__getitem__&nbsp;only.<br>
+A&nbsp;<a href="#defaultdict">defaultdict</a>&nbsp;compares&nbsp;equal&nbsp;to&nbsp;a&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;with&nbsp;the&nbsp;same&nbsp;items.<br>
+All&nbsp;remaining&nbsp;arguments&nbsp;are&nbsp;treated&nbsp;the&nbsp;same&nbsp;as&nbsp;if&nbsp;they&nbsp;were<br>
+passed&nbsp;to&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;constructor,&nbsp;including&nbsp;keyword&nbsp;arguments.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="collections.html#defaultdict">defaultdict</a></dd>
+<dd><a href="builtins.html#dict">builtins.dict</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="defaultdict-__copy__"><strong>__copy__</strong></a>(...)</dt><dd><span class="code">D.<a href="#defaultdict-copy">copy</a>()&nbsp;-&gt;&nbsp;a&nbsp;shallow&nbsp;copy&nbsp;of&nbsp;D.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__missing__"><strong>__missing__</strong></a>(...)</dt><dd><span class="code"><a href="#defaultdict-__missing__">__missing__</a>(key)&nbsp;#&nbsp;Called&nbsp;by&nbsp;__getitem__&nbsp;for&nbsp;missing&nbsp;key;&nbsp;pseudo-code:<br>
+if&nbsp;self.<strong>default_factory</strong>&nbsp;is&nbsp;None:&nbsp;raise&nbsp;KeyError((key,))<br>
+self[key]&nbsp;=&nbsp;value&nbsp;=&nbsp;self.<a href="#defaultdict-default_factory">default_factory</a>()<br>
+return&nbsp;value</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__or__"><strong>__or__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self|value.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__ror__"><strong>__ror__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;value|self.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-copy"><strong>copy</strong></a>(...)</dt><dd><span class="code">D.<a href="#defaultdict-copy">copy</a>()&nbsp;-&gt;&nbsp;a&nbsp;shallow&nbsp;copy&nbsp;of&nbsp;D.</span></dd></dl>
+
+<hr>
+Class methods defined here:<br>
+<dl><dt><a name="defaultdict-__class_getitem__"><strong>__class_getitem__</strong></a>(...)</dt><dd><span class="code">See&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a></span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>default_factory</strong></dt>
+<dd><span class="code">Factory&nbsp;for&nbsp;default&nbsp;value&nbsp;called&nbsp;by&nbsp;__missing__().</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="defaultdict-__contains__"><strong>__contains__</strong></a>(self, key, /)</dt><dd><span class="code">True&nbsp;if&nbsp;the&nbsp;dictionary&nbsp;has&nbsp;the&nbsp;specified&nbsp;key,&nbsp;else&nbsp;False.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__delitem__"><strong>__delitem__</strong></a>(self, key, /)</dt><dd><span class="code">Delete&nbsp;self[key].</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__eq__"><strong>__eq__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__ge__"><strong>__ge__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;=value.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__getitem__"><strong>__getitem__</strong></a>(...)</dt><dd><span class="code">x.<a href="#defaultdict-__getitem__">__getitem__</a>(y)&nbsp;&lt;==&gt;&nbsp;x[y]</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__gt__"><strong>__gt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;value.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__ior__"><strong>__ior__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self|=value.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__le__"><strong>__le__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;=value.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__len__"><strong>__len__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;len(self).</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__lt__"><strong>__lt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;value.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__ne__"><strong>__ne__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self!=value.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__reversed__"><strong>__reversed__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;reverse&nbsp;iterator&nbsp;over&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;keys.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__setitem__"><strong>__setitem__</strong></a>(self, key, value, /)</dt><dd><span class="code">Set&nbsp;self[key]&nbsp;to&nbsp;value.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-__sizeof__"><strong>__sizeof__</strong></a>(...)</dt><dd><span class="code">D.<a href="#defaultdict-__sizeof__">__sizeof__</a>()&nbsp;-&gt;&nbsp;size&nbsp;of&nbsp;D&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes</span></dd></dl>
+
+<dl><dt><a name="defaultdict-clear"><strong>clear</strong></a>(...)</dt><dd><span class="code">D.<a href="#defaultdict-clear">clear</a>()&nbsp;-&gt;&nbsp;None.&nbsp;&nbsp;Remove&nbsp;all&nbsp;items&nbsp;from&nbsp;D.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-get"><strong>get</strong></a>(self, key, default=None, /)</dt><dd><span class="code">Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-items"><strong>items</strong></a>(...)</dt><dd><span class="code">D.<a href="#defaultdict-items">items</a>()&nbsp;-&gt;&nbsp;a&nbsp;set-like&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;items</span></dd></dl>
+
+<dl><dt><a name="defaultdict-keys"><strong>keys</strong></a>(...)</dt><dd><span class="code">D.<a href="#defaultdict-keys">keys</a>()&nbsp;-&gt;&nbsp;a&nbsp;set-like&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;keys</span></dd></dl>
+
+<dl><dt><a name="defaultdict-pop"><strong>pop</strong></a>(...)</dt><dd><span class="code">D.<a href="#defaultdict-pop">pop</a>(k[,d])&nbsp;-&gt;&nbsp;v,&nbsp;remove&nbsp;specified&nbsp;key&nbsp;and&nbsp;return&nbsp;the&nbsp;corresponding&nbsp;value.<br>
+&nbsp;<br>
+If&nbsp;the&nbsp;key&nbsp;is&nbsp;not&nbsp;found,&nbsp;return&nbsp;the&nbsp;default&nbsp;if&nbsp;given;&nbsp;otherwise,<br>
+raise&nbsp;a&nbsp;KeyError.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-popitem"><strong>popitem</strong></a>(self, /)</dt><dd><span class="code">Remove&nbsp;and&nbsp;return&nbsp;a&nbsp;(key,&nbsp;value)&nbsp;pair&nbsp;as&nbsp;a&nbsp;2-tuple.<br>
+&nbsp;<br>
+Pairs&nbsp;are&nbsp;returned&nbsp;in&nbsp;LIFO&nbsp;(last-in,&nbsp;first-out)&nbsp;order.<br>
+Raises&nbsp;KeyError&nbsp;if&nbsp;the&nbsp;<a href="builtins.html#dict">dict</a>&nbsp;is&nbsp;empty.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-setdefault"><strong>setdefault</strong></a>(self, key, default=None, /)</dt><dd><span class="code">Insert&nbsp;key&nbsp;with&nbsp;a&nbsp;value&nbsp;of&nbsp;default&nbsp;if&nbsp;key&nbsp;is&nbsp;not&nbsp;in&nbsp;the&nbsp;dictionary.<br>
+&nbsp;<br>
+Return&nbsp;the&nbsp;value&nbsp;for&nbsp;key&nbsp;if&nbsp;key&nbsp;is&nbsp;in&nbsp;the&nbsp;dictionary,&nbsp;else&nbsp;default.</span></dd></dl>
+
+<dl><dt><a name="defaultdict-update"><strong>update</strong></a>(...)</dt><dd><span class="code">D.<a href="#defaultdict-update">update</a>([E,&nbsp;]**F)&nbsp;-&gt;&nbsp;None.&nbsp;&nbsp;Update&nbsp;D&nbsp;from&nbsp;<a href="builtins.html#dict">dict</a>/iterable&nbsp;E&nbsp;and&nbsp;F.<br>
+If&nbsp;E&nbsp;is&nbsp;present&nbsp;and&nbsp;has&nbsp;a&nbsp;.<a href="#defaultdict-keys">keys</a>()&nbsp;method,&nbsp;then&nbsp;does:&nbsp;&nbsp;for&nbsp;k&nbsp;in&nbsp;E:&nbsp;D[k]&nbsp;=&nbsp;E[k]<br>
+If&nbsp;E&nbsp;is&nbsp;present&nbsp;and&nbsp;lacks&nbsp;a&nbsp;.<a href="#defaultdict-keys">keys</a>()&nbsp;method,&nbsp;then&nbsp;does:&nbsp;&nbsp;for&nbsp;k,&nbsp;v&nbsp;in&nbsp;E:&nbsp;D[k]&nbsp;=&nbsp;v<br>
+In&nbsp;either&nbsp;case,&nbsp;this&nbsp;is&nbsp;followed&nbsp;by:&nbsp;for&nbsp;k&nbsp;in&nbsp;F:&nbsp;&nbsp;D[k]&nbsp;=&nbsp;F[k]</span></dd></dl>
+
+<dl><dt><a name="defaultdict-values"><strong>values</strong></a>(...)</dt><dd><span class="code">D.<a href="#defaultdict-values">values</a>()&nbsp;-&gt;&nbsp;an&nbsp;<a href="builtins.html#object">object</a>&nbsp;providing&nbsp;a&nbsp;view&nbsp;on&nbsp;D's&nbsp;values</span></dd></dl>
+
+<hr>
+Class methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="defaultdict-fromkeys"><strong>fromkeys</strong></a>(iterable, value=None, /)</dt><dd><span class="code">Create&nbsp;a&nbsp;new&nbsp;dictionary&nbsp;with&nbsp;keys&nbsp;from&nbsp;iterable&nbsp;and&nbsp;values&nbsp;set&nbsp;to&nbsp;value.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><a name="defaultdict-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#dict">builtins.dict</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data and other attributes inherited from <a href="builtins.html#dict">builtins.dict</a>:<br>
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="deque">class <strong>deque</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#deque">deque</a>([iterable[,&nbsp;maxlen]])&nbsp;--&gt;&nbsp;<a href="#deque">deque</a>&nbsp;<a href="builtins.html#object">object</a><br>
+&nbsp;<br>
+A&nbsp;list-like&nbsp;sequence&nbsp;optimized&nbsp;for&nbsp;data&nbsp;accesses&nbsp;near&nbsp;its&nbsp;endpoints.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="deque-__add__"><strong>__add__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self+value.</span></dd></dl>
+
+<dl><dt><a name="deque-__contains__"><strong>__contains__</strong></a>(self, key, /)</dt><dd><span class="code">Return&nbsp;key&nbsp;in&nbsp;self.</span></dd></dl>
+
+<dl><dt><a name="deque-__copy__"><strong>__copy__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;a&nbsp;shallow&nbsp;copy&nbsp;of&nbsp;a&nbsp;<a href="#deque">deque</a>.</span></dd></dl>
+
+<dl><dt><a name="deque-__delitem__"><strong>__delitem__</strong></a>(self, key, /)</dt><dd><span class="code">Delete&nbsp;self[key].</span></dd></dl>
+
+<dl><dt><a name="deque-__eq__"><strong>__eq__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self==value.</span></dd></dl>
+
+<dl><dt><a name="deque-__ge__"><strong>__ge__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;=value.</span></dd></dl>
+
+<dl><dt><a name="deque-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="deque-__getitem__"><strong>__getitem__</strong></a>(self, key, /)</dt><dd><span class="code">Return&nbsp;self[key].</span></dd></dl>
+
+<dl><dt><a name="deque-__gt__"><strong>__gt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&gt;value.</span></dd></dl>
+
+<dl><dt><a name="deque-__iadd__"><strong>__iadd__</strong></a>(self, value, /)</dt><dd><span class="code">Implement&nbsp;self+=value.</span></dd></dl>
+
+<dl><dt><a name="deque-__imul__"><strong>__imul__</strong></a>(self, value, /)</dt><dd><span class="code">Implement&nbsp;self*=value.</span></dd></dl>
+
+<dl><dt><a name="deque-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="deque-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="deque-__le__"><strong>__le__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;=value.</span></dd></dl>
+
+<dl><dt><a name="deque-__len__"><strong>__len__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;len(self).</span></dd></dl>
+
+<dl><dt><a name="deque-__lt__"><strong>__lt__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self&lt;value.</span></dd></dl>
+
+<dl><dt><a name="deque-__mul__"><strong>__mul__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self*value.</span></dd></dl>
+
+<dl><dt><a name="deque-__ne__"><strong>__ne__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;self!=value.</span></dd></dl>
+
+<dl><dt><a name="deque-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="deque-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="deque-__reversed__"><strong>__reversed__</strong></a>(...)</dt><dd><span class="code">D.<a href="#deque-__reversed__">__reversed__</a>()&nbsp;--&nbsp;return&nbsp;a&nbsp;reverse&nbsp;iterator&nbsp;over&nbsp;the&nbsp;<a href="#deque">deque</a></span></dd></dl>
+
+<dl><dt><a name="deque-__rmul__"><strong>__rmul__</strong></a>(self, value, /)</dt><dd><span class="code">Return&nbsp;value*self.</span></dd></dl>
+
+<dl><dt><a name="deque-__setitem__"><strong>__setitem__</strong></a>(self, key, value, /)</dt><dd><span class="code">Set&nbsp;self[key]&nbsp;to&nbsp;value.</span></dd></dl>
+
+<dl><dt><a name="deque-__sizeof__"><strong>__sizeof__</strong></a>(...)</dt><dd><span class="code">D.<a href="#deque-__sizeof__">__sizeof__</a>()&nbsp;--&nbsp;size&nbsp;of&nbsp;D&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes</span></dd></dl>
+
+<dl><dt><a name="deque-append"><strong>append</strong></a>(...)</dt><dd><span class="code">Add&nbsp;an&nbsp;element&nbsp;to&nbsp;the&nbsp;right&nbsp;side&nbsp;of&nbsp;the&nbsp;<a href="#deque">deque</a>.</span></dd></dl>
+
+<dl><dt><a name="deque-appendleft"><strong>appendleft</strong></a>(...)</dt><dd><span class="code">Add&nbsp;an&nbsp;element&nbsp;to&nbsp;the&nbsp;left&nbsp;side&nbsp;of&nbsp;the&nbsp;<a href="#deque">deque</a>.</span></dd></dl>
+
+<dl><dt><a name="deque-clear"><strong>clear</strong></a>(...)</dt><dd><span class="code">Remove&nbsp;all&nbsp;elements&nbsp;from&nbsp;the&nbsp;<a href="#deque">deque</a>.</span></dd></dl>
+
+<dl><dt><a name="deque-copy"><strong>copy</strong></a>(...)</dt><dd><span class="code">Return&nbsp;a&nbsp;shallow&nbsp;copy&nbsp;of&nbsp;a&nbsp;<a href="#deque">deque</a>.</span></dd></dl>
+
+<dl><dt><a name="deque-count"><strong>count</strong></a>(...)</dt><dd><span class="code">D.<a href="#deque-count">count</a>(value)&nbsp;--&nbsp;return&nbsp;number&nbsp;of&nbsp;occurrences&nbsp;of&nbsp;value</span></dd></dl>
+
+<dl><dt><a name="deque-extend"><strong>extend</strong></a>(...)</dt><dd><span class="code">Extend&nbsp;the&nbsp;right&nbsp;side&nbsp;of&nbsp;the&nbsp;<a href="#deque">deque</a>&nbsp;with&nbsp;elements&nbsp;from&nbsp;the&nbsp;iterable</span></dd></dl>
+
+<dl><dt><a name="deque-extendleft"><strong>extendleft</strong></a>(...)</dt><dd><span class="code">Extend&nbsp;the&nbsp;left&nbsp;side&nbsp;of&nbsp;the&nbsp;<a href="#deque">deque</a>&nbsp;with&nbsp;elements&nbsp;from&nbsp;the&nbsp;iterable</span></dd></dl>
+
+<dl><dt><a name="deque-index"><strong>index</strong></a>(...)</dt><dd><span class="code">D.<a href="#deque-index">index</a>(value,&nbsp;[start,&nbsp;[stop]])&nbsp;--&nbsp;return&nbsp;first&nbsp;index&nbsp;of&nbsp;value.<br>
+Raises&nbsp;ValueError&nbsp;if&nbsp;the&nbsp;value&nbsp;is&nbsp;not&nbsp;present.</span></dd></dl>
+
+<dl><dt><a name="deque-insert"><strong>insert</strong></a>(...)</dt><dd><span class="code">D.<a href="#deque-insert">insert</a>(index,&nbsp;<a href="builtins.html#object">object</a>)&nbsp;--&nbsp;insert&nbsp;<a href="builtins.html#object">object</a>&nbsp;before&nbsp;index</span></dd></dl>
+
+<dl><dt><a name="deque-pop"><strong>pop</strong></a>(...)</dt><dd><span class="code">Remove&nbsp;and&nbsp;return&nbsp;the&nbsp;rightmost&nbsp;element.</span></dd></dl>
+
+<dl><dt><a name="deque-popleft"><strong>popleft</strong></a>(...)</dt><dd><span class="code">Remove&nbsp;and&nbsp;return&nbsp;the&nbsp;leftmost&nbsp;element.</span></dd></dl>
+
+<dl><dt><a name="deque-remove"><strong>remove</strong></a>(...)</dt><dd><span class="code">D.<a href="#deque-remove">remove</a>(value)&nbsp;--&nbsp;remove&nbsp;first&nbsp;occurrence&nbsp;of&nbsp;value.</span></dd></dl>
+
+<dl><dt><a name="deque-reverse"><strong>reverse</strong></a>(...)</dt><dd><span class="code">D.<a href="#deque-reverse">reverse</a>()&nbsp;--&nbsp;reverse&nbsp;*IN&nbsp;PLACE*</span></dd></dl>
+
+<dl><dt><a name="deque-rotate"><strong>rotate</strong></a>(...)</dt><dd><span class="code">Rotate&nbsp;the&nbsp;<a href="#deque">deque</a>&nbsp;n&nbsp;steps&nbsp;to&nbsp;the&nbsp;right&nbsp;(default&nbsp;n=1).&nbsp;&nbsp;If&nbsp;n&nbsp;is&nbsp;negative,&nbsp;rotates&nbsp;left.</span></dd></dl>
+
+<hr>
+Class methods defined here:<br>
+<dl><dt><a name="deque-__class_getitem__"><strong>__class_getitem__</strong></a>(...)</dt><dd><span class="code">See&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a></span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="deque-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>maxlen</strong></dt>
+<dd><span class="code">maximum&nbsp;size&nbsp;of&nbsp;a&nbsp;deque&nbsp;or&nbsp;None&nbsp;if&nbsp;unbounded</span></dd>
+</dl>
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>__hash__</strong> = None</dl>
+
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-namedtuple"><strong>namedtuple</strong></a>(typename, field_names, *, rename=False, defaults=None, module=None)</dt><dd><span class="code">Returns&nbsp;a&nbsp;new&nbsp;subclass&nbsp;of&nbsp;tuple&nbsp;with&nbsp;named&nbsp;fields.<br>
+&nbsp;<br>
+&gt;&gt;&gt;&nbsp;Point&nbsp;=&nbsp;<a href="#-namedtuple">namedtuple</a>('Point',&nbsp;['x',&nbsp;'y'])<br>
+&gt;&gt;&gt;&nbsp;Point.__doc__&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;docstring&nbsp;for&nbsp;the&nbsp;new&nbsp;class<br>
+'Point(x,&nbsp;y)'<br>
+&gt;&gt;&gt;&nbsp;p&nbsp;=&nbsp;Point(11,&nbsp;y=22)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;instantiate&nbsp;with&nbsp;positional&nbsp;args&nbsp;or&nbsp;keywords<br>
+&gt;&gt;&gt;&nbsp;p[0]&nbsp;+&nbsp;p[1]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;indexable&nbsp;like&nbsp;a&nbsp;plain&nbsp;tuple<br>
+33<br>
+&gt;&gt;&gt;&nbsp;x,&nbsp;y&nbsp;=&nbsp;p&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;unpack&nbsp;like&nbsp;a&nbsp;regular&nbsp;tuple<br>
+&gt;&gt;&gt;&nbsp;x,&nbsp;y<br>
+(11,&nbsp;22)<br>
+&gt;&gt;&gt;&nbsp;p.x&nbsp;+&nbsp;p.y&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;fields&nbsp;also&nbsp;accessible&nbsp;by&nbsp;name<br>
+33<br>
+&gt;&gt;&gt;&nbsp;d&nbsp;=&nbsp;p._asdict()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;convert&nbsp;to&nbsp;a&nbsp;dictionary<br>
+&gt;&gt;&gt;&nbsp;d['x']<br>
+11<br>
+&gt;&gt;&gt;&nbsp;Point(**d)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;convert&nbsp;from&nbsp;a&nbsp;dictionary<br>
+Point(x=11,&nbsp;y=22)<br>
+&gt;&gt;&gt;&nbsp;p._replace(x=100)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;_replace()&nbsp;is&nbsp;like&nbsp;str.replace()&nbsp;but&nbsp;targets&nbsp;named&nbsp;fields<br>
+Point(x=100,&nbsp;y=22)</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>__all__</strong> = ['ChainMap', 'Counter', 'OrderedDict', 'UserDict', 'UserList', 'UserString', 'defaultdict', 'deque', 'namedtuple']</td></tr></table>

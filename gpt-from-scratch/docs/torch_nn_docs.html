@@ -1,0 +1,59 @@
+Python Library Documentation: package torch.nn in torch
+
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="torch.html" class="white">torch</a>.nn</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/srisaiko.singamaneni/.pyenv/versions/3.11.9/lib/python3.11/site-packages/torch/nn/__init__.py">/Users/srisaiko.singamaneni/.pyenv/versions/3.11.9/lib/python3.11/site-packages/torch/nn/__init__.py</a></td></tr></table>
+    <p><span class="code">#&nbsp;mypy:&nbsp;allow-untyped-defs</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Package Contents</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="torch.nn._reduction.html">_reduction</a><br>
+<a href="torch.nn.attention.html"><strong>attention</strong>&nbsp;(package)</a><br>
+<a href="torch.nn.backends.html"><strong>backends</strong>&nbsp;(package)</a><br>
+<a href="torch.nn.common_types.html">common_types</a><br>
+</td><td class="multicolumn"><a href="torch.nn.cpp.html">cpp</a><br>
+<a href="torch.nn.functional.html">functional</a><br>
+<a href="torch.nn.grad.html">grad</a><br>
+<a href="torch.nn.init.html">init</a><br>
+</td><td class="multicolumn"><a href="torch.nn.intrinsic.html"><strong>intrinsic</strong>&nbsp;(package)</a><br>
+<a href="torch.nn.modules.html"><strong>modules</strong>&nbsp;(package)</a><br>
+<a href="torch.nn.parallel.html"><strong>parallel</strong>&nbsp;(package)</a><br>
+<a href="torch.nn.parameter.html">parameter</a><br>
+</td><td class="multicolumn"><a href="torch.nn.qat.html"><strong>qat</strong>&nbsp;(package)</a><br>
+<a href="torch.nn.quantizable.html"><strong>quantizable</strong>&nbsp;(package)</a><br>
+<a href="torch.nn.quantized.html"><strong>quantized</strong>&nbsp;(package)</a><br>
+<a href="torch.nn.utils.html"><strong>utils</strong>&nbsp;(package)</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-factory_kwargs"><strong>factory_kwargs</strong></a>(kwargs)</dt><dd><span class="code">Return&nbsp;a&nbsp;canonicalized&nbsp;dict&nbsp;of&nbsp;factory&nbsp;kwargs.<br>
+&nbsp;<br>
+Given&nbsp;kwargs,&nbsp;returns&nbsp;a&nbsp;canonicalized&nbsp;dict&nbsp;of&nbsp;factory&nbsp;kwargs&nbsp;that&nbsp;can&nbsp;be&nbsp;directly&nbsp;passed<br>
+to&nbsp;factory&nbsp;functions&nbsp;like&nbsp;torch.empty,&nbsp;or&nbsp;errors&nbsp;if&nbsp;unrecognized&nbsp;kwargs&nbsp;are&nbsp;present.<br>
+&nbsp;<br>
+This&nbsp;function&nbsp;makes&nbsp;it&nbsp;simple&nbsp;to&nbsp;write&nbsp;code&nbsp;like&nbsp;this::<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;class&nbsp;MyModule(nn.Module):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;def&nbsp;__init__(self,&nbsp;**kwargs):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;factory_kwargs&nbsp;=&nbsp;torch.nn.<a href="#-factory_kwargs">factory_kwargs</a>(kwargs)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.<strong>weight</strong>&nbsp;=&nbsp;Parameter(torch.empty(10,&nbsp;**factory_kwargs))<br>
+&nbsp;<br>
+Why&nbsp;should&nbsp;you&nbsp;use&nbsp;this&nbsp;function&nbsp;instead&nbsp;of&nbsp;just&nbsp;passing&nbsp;`kwargs`&nbsp;along&nbsp;directly?<br>
+&nbsp;<br>
+1.&nbsp;This&nbsp;function&nbsp;does&nbsp;error&nbsp;validation,&nbsp;so&nbsp;if&nbsp;there&nbsp;are&nbsp;unexpected&nbsp;kwargs&nbsp;we&nbsp;will<br>
+immediately&nbsp;report&nbsp;an&nbsp;error,&nbsp;instead&nbsp;of&nbsp;deferring&nbsp;it&nbsp;to&nbsp;the&nbsp;factory&nbsp;call<br>
+2.&nbsp;This&nbsp;function&nbsp;supports&nbsp;a&nbsp;special&nbsp;`factory_kwargs`&nbsp;argument,&nbsp;which&nbsp;can&nbsp;be&nbsp;used&nbsp;to<br>
+explicitly&nbsp;specify&nbsp;a&nbsp;kwarg&nbsp;to&nbsp;be&nbsp;used&nbsp;for&nbsp;factory&nbsp;functions,&nbsp;in&nbsp;the&nbsp;event&nbsp;one&nbsp;of&nbsp;the<br>
+factory&nbsp;kwargs&nbsp;conflicts&nbsp;with&nbsp;an&nbsp;already&nbsp;existing&nbsp;argument&nbsp;in&nbsp;the&nbsp;signature&nbsp;(e.g.<br>
+in&nbsp;the&nbsp;signature&nbsp;``def&nbsp;f(dtype,&nbsp;**kwargs)``,&nbsp;you&nbsp;can&nbsp;specify&nbsp;``dtype``&nbsp;for&nbsp;factory<br>
+functions,&nbsp;as&nbsp;distinct&nbsp;from&nbsp;the&nbsp;dtype&nbsp;argument,&nbsp;by&nbsp;saying<br>
+``f(dtype1,&nbsp;factory_kwargs={"dtype":&nbsp;dtype2})``)</span></dd></dl>
+</td></tr></table>

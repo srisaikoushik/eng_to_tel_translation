@@ -1,0 +1,571 @@
+Python Library Documentation: module pickle
+
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">pickle</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/Users/srisaiko.singamaneni/.pyenv/versions/3.11.9/lib/python3.11/pickle.py">/Users/srisaiko.singamaneni/.pyenv/versions/3.11.9/lib/python3.11/pickle.py</a><br><a href="https://docs.python.org/3.11/library/pickle.html">Module Reference</a></td></tr></table>
+    <p><span class="code">Create&nbsp;portable&nbsp;serialized&nbsp;representations&nbsp;of&nbsp;Python&nbsp;objects.<br>
+&nbsp;<br>
+See&nbsp;module&nbsp;copyreg&nbsp;for&nbsp;a&nbsp;mechanism&nbsp;for&nbsp;registering&nbsp;custom&nbsp;picklers.<br>
+See&nbsp;module&nbsp;pickletools&nbsp;source&nbsp;for&nbsp;extensive&nbsp;comments.<br>
+&nbsp;<br>
+Classes:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Pickler">Pickler</a><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Unpickler">Unpickler</a><br>
+&nbsp;<br>
+Functions:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#-dump">dump</a>(<a href="builtins.html#object">object</a>,&nbsp;file)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#-dumps">dumps</a>(<a href="builtins.html#object">object</a>)&nbsp;-&gt;&nbsp;string<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#-load">load</a>(file)&nbsp;-&gt;&nbsp;<a href="builtins.html#object">object</a><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#-loads">loads</a>(bytes)&nbsp;-&gt;&nbsp;<a href="builtins.html#object">object</a><br>
+&nbsp;<br>
+Misc&nbsp;variables:<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;__version__<br>
+&nbsp;&nbsp;&nbsp;&nbsp;format_version<br>
+&nbsp;&nbsp;&nbsp;&nbsp;compatible_formats</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="_compat_pickle.html">_compat_pickle</a><br>
+<a href="codecs.html">codecs</a><br>
+</td><td class="multicolumn"><a href="io.html">io</a><br>
+<a href="re.html">re</a><br>
+</td><td class="multicolumn"><a href="sys.html">sys</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#Exception">builtins.Exception</a>(<a href="builtins.html#BaseException">builtins.BaseException</a>)
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="_pickle.html#PickleError">_pickle.PickleError</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="_pickle.html#PicklingError">_pickle.PicklingError</a>
+</dt><dt class="heading-text"><a href="_pickle.html#UnpicklingError">_pickle.UnpicklingError</a>
+</dt></dl>
+</dd>
+</dl>
+</dd>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="_pickle.html#Pickler">_pickle.Pickler</a>
+</dt><dt class="heading-text"><a href="_pickle.html#Unpickler">_pickle.Unpickler</a>
+</dt><dt class="heading-text"><a href="pickle.html#PickleBuffer">PickleBuffer</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="PickleBuffer">class <strong>PickleBuffer</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Wrapper&nbsp;for&nbsp;potentially&nbsp;out-of-band&nbsp;buffers<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="PickleBuffer-raw"><strong>raw</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;a&nbsp;memoryview&nbsp;of&nbsp;the&nbsp;raw&nbsp;memory&nbsp;underlying&nbsp;this&nbsp;buffer.<br>
+Will&nbsp;raise&nbsp;BufferError&nbsp;is&nbsp;the&nbsp;buffer&nbsp;isn't&nbsp;contiguous.</span></dd></dl>
+
+<dl><dt><a name="PickleBuffer-release"><strong>release</strong></a>(self, /)</dt><dd><span class="code">Release&nbsp;the&nbsp;underlying&nbsp;buffer&nbsp;exposed&nbsp;by&nbsp;the&nbsp;<a href="#PickleBuffer">PickleBuffer</a>&nbsp;<a href="builtins.html#object">object</a>.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="PickleBuffer-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="PickleError">class <strong>PickleError</strong></a>(<a href="builtins.html#Exception">builtins.Exception</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="_pickle.html#PickleError">PickleError</a></dd>
+<dd><a href="builtins.html#Exception">builtins.Exception</a></dd>
+<dd><a href="builtins.html#BaseException">builtins.BaseException</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="builtins.html#Exception">builtins.Exception</a>:<br>
+<dl><dt><a name="PickleError-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="builtins.html#Exception">builtins.Exception</a>:<br>
+<dl><dt><a name="PickleError-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#Exception">builtins.Exception</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><a name="PickleError-__delattr__"><strong>__delattr__</strong></a>(self, name, /)</dt><dd><span class="code">Implement&nbsp;delattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="PickleError-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="PickleError-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="PickleError-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="PickleError-__setattr__"><strong>__setattr__</strong></a>(self, name, value, /)</dt><dd><span class="code">Implement&nbsp;setattr(self,&nbsp;name,&nbsp;value).</span></dd></dl>
+
+<dl><dt><a name="PickleError-__setstate__"><strong>__setstate__</strong></a>(...)</dt></dl>
+
+<dl><dt><a name="PickleError-__str__"><strong>__str__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<dl><dt><a name="PickleError-add_note"><strong>add_note</strong></a>(...)</dt><dd><span class="code"><a href="builtins.html#Exception">Exception</a>.<a href="#PickleError-add_note">add_note</a>(note)&nbsp;--<br>
+add&nbsp;a&nbsp;note&nbsp;to&nbsp;the&nbsp;exception</span></dd></dl>
+
+<dl><dt><a name="PickleError-with_traceback"><strong>with_traceback</strong></a>(...)</dt><dd><span class="code"><a href="builtins.html#Exception">Exception</a>.<a href="#PickleError-with_traceback">with_traceback</a>(tb)&nbsp;--<br>
+set&nbsp;self.<strong>__traceback__</strong>&nbsp;to&nbsp;tb&nbsp;and&nbsp;return&nbsp;self.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><strong>__cause__</strong></dt>
+<dd><span class="code">exception&nbsp;cause</span></dd>
+</dl>
+<dl><dt><strong>__context__</strong></dt>
+<dd><span class="code">exception&nbsp;context</span></dd>
+</dl>
+<dl><dt><strong>__dict__</strong></dt>
+</dl>
+<dl><dt><strong>__suppress_context__</strong></dt>
+</dl>
+<dl><dt><strong>__traceback__</strong></dt>
+</dl>
+<dl><dt><strong>args</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Pickler">class <strong>Pickler</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Pickler">Pickler</a>(file,&nbsp;protocol=None,&nbsp;fix_imports=True,&nbsp;buffer_callback=None)<br>
+&nbsp;<br>
+This&nbsp;takes&nbsp;a&nbsp;binary&nbsp;file&nbsp;for&nbsp;writing&nbsp;a&nbsp;pickle&nbsp;data&nbsp;stream.<br>
+&nbsp;<br>
+The&nbsp;optional&nbsp;*protocol*&nbsp;argument&nbsp;tells&nbsp;the&nbsp;pickler&nbsp;to&nbsp;use&nbsp;the&nbsp;given<br>
+protocol;&nbsp;supported&nbsp;protocols&nbsp;are&nbsp;0,&nbsp;1,&nbsp;2,&nbsp;3,&nbsp;4&nbsp;and&nbsp;5.&nbsp;&nbsp;The&nbsp;default<br>
+protocol&nbsp;is&nbsp;4.&nbsp;It&nbsp;was&nbsp;introduced&nbsp;in&nbsp;Python&nbsp;3.4,&nbsp;and&nbsp;is&nbsp;incompatible<br>
+with&nbsp;previous&nbsp;versions.<br>
+&nbsp;<br>
+Specifying&nbsp;a&nbsp;negative&nbsp;protocol&nbsp;version&nbsp;selects&nbsp;the&nbsp;highest&nbsp;protocol<br>
+version&nbsp;supported.&nbsp;&nbsp;The&nbsp;higher&nbsp;the&nbsp;protocol&nbsp;used,&nbsp;the&nbsp;more&nbsp;recent&nbsp;the<br>
+version&nbsp;of&nbsp;Python&nbsp;needed&nbsp;to&nbsp;read&nbsp;the&nbsp;pickle&nbsp;produced.<br>
+&nbsp;<br>
+The&nbsp;*file*&nbsp;argument&nbsp;must&nbsp;have&nbsp;a&nbsp;write()&nbsp;method&nbsp;that&nbsp;accepts&nbsp;a&nbsp;single<br>
+bytes&nbsp;argument.&nbsp;It&nbsp;can&nbsp;thus&nbsp;be&nbsp;a&nbsp;file&nbsp;<a href="builtins.html#object">object</a>&nbsp;opened&nbsp;for&nbsp;binary<br>
+writing,&nbsp;an&nbsp;io.BytesIO&nbsp;instance,&nbsp;or&nbsp;any&nbsp;other&nbsp;custom&nbsp;<a href="builtins.html#object">object</a>&nbsp;that&nbsp;meets<br>
+this&nbsp;interface.<br>
+&nbsp;<br>
+If&nbsp;*fix_imports*&nbsp;is&nbsp;True&nbsp;and&nbsp;protocol&nbsp;is&nbsp;less&nbsp;than&nbsp;3,&nbsp;pickle&nbsp;will&nbsp;try<br>
+to&nbsp;map&nbsp;the&nbsp;new&nbsp;Python&nbsp;3&nbsp;names&nbsp;to&nbsp;the&nbsp;old&nbsp;module&nbsp;names&nbsp;used&nbsp;in&nbsp;Python<br>
+2,&nbsp;so&nbsp;that&nbsp;the&nbsp;pickle&nbsp;data&nbsp;stream&nbsp;is&nbsp;readable&nbsp;with&nbsp;Python&nbsp;2.<br>
+&nbsp;<br>
+If&nbsp;*buffer_callback*&nbsp;is&nbsp;None&nbsp;(the&nbsp;default),&nbsp;buffer&nbsp;views&nbsp;are<br>
+serialized&nbsp;into&nbsp;*file*&nbsp;as&nbsp;part&nbsp;of&nbsp;the&nbsp;pickle&nbsp;stream.<br>
+&nbsp;<br>
+If&nbsp;*buffer_callback*&nbsp;is&nbsp;not&nbsp;None,&nbsp;then&nbsp;it&nbsp;can&nbsp;be&nbsp;called&nbsp;any&nbsp;number<br>
+of&nbsp;times&nbsp;with&nbsp;a&nbsp;buffer&nbsp;view.&nbsp;&nbsp;If&nbsp;the&nbsp;callback&nbsp;returns&nbsp;a&nbsp;false&nbsp;value<br>
+(such&nbsp;as&nbsp;None),&nbsp;the&nbsp;given&nbsp;buffer&nbsp;is&nbsp;out-of-band;&nbsp;otherwise&nbsp;the<br>
+buffer&nbsp;is&nbsp;serialized&nbsp;in-band,&nbsp;i.e.&nbsp;inside&nbsp;the&nbsp;pickle&nbsp;stream.<br>
+&nbsp;<br>
+It&nbsp;is&nbsp;an&nbsp;error&nbsp;if&nbsp;*buffer_callback*&nbsp;is&nbsp;not&nbsp;None&nbsp;and&nbsp;*protocol*<br>
+is&nbsp;None&nbsp;or&nbsp;smaller&nbsp;than&nbsp;5.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Pickler-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Pickler-__sizeof__"><strong>__sizeof__</strong></a>(self, /)</dt><dd><span class="code">Returns&nbsp;size&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes.</span></dd></dl>
+
+<dl><dt><a name="Pickler-clear_memo"><strong>clear_memo</strong></a>(self, /)</dt><dd><span class="code">Clears&nbsp;the&nbsp;pickler's&nbsp;"memo".<br>
+&nbsp;<br>
+The&nbsp;memo&nbsp;is&nbsp;the&nbsp;data&nbsp;structure&nbsp;that&nbsp;remembers&nbsp;which&nbsp;objects&nbsp;the<br>
+pickler&nbsp;has&nbsp;already&nbsp;seen,&nbsp;so&nbsp;that&nbsp;shared&nbsp;or&nbsp;recursive&nbsp;objects&nbsp;are<br>
+pickled&nbsp;by&nbsp;reference&nbsp;and&nbsp;not&nbsp;by&nbsp;value.&nbsp;&nbsp;This&nbsp;method&nbsp;is&nbsp;useful&nbsp;when<br>
+re-using&nbsp;picklers.</span></dd></dl>
+
+<dl><dt><a name="Pickler-dump"><strong>dump</strong></a>(self, obj, /)</dt><dd><span class="code">Write&nbsp;a&nbsp;pickled&nbsp;representation&nbsp;of&nbsp;the&nbsp;given&nbsp;<a href="builtins.html#object">object</a>&nbsp;to&nbsp;the&nbsp;open&nbsp;file.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="Pickler-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>bin</strong></dt>
+</dl>
+<dl><dt><strong>dispatch_table</strong></dt>
+</dl>
+<dl><dt><strong>fast</strong></dt>
+</dl>
+<dl><dt><strong>memo</strong></dt>
+</dl>
+<dl><dt><strong>persistent_id</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="PicklingError">class <strong>PicklingError</strong></a>(<a href="_pickle.html#PickleError">PickleError</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="_pickle.html#PicklingError">PicklingError</a></dd>
+<dd><a href="_pickle.html#PickleError">PickleError</a></dd>
+<dd><a href="builtins.html#Exception">builtins.Exception</a></dd>
+<dd><a href="builtins.html#BaseException">builtins.BaseException</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Data descriptors inherited from <a href="_pickle.html#PickleError">PickleError</a>:<br>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="builtins.html#Exception">builtins.Exception</a>:<br>
+<dl><dt><a name="PicklingError-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="builtins.html#Exception">builtins.Exception</a>:<br>
+<dl><dt><a name="PicklingError-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#Exception">builtins.Exception</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><a name="PicklingError-__delattr__"><strong>__delattr__</strong></a>(self, name, /)</dt><dd><span class="code">Implement&nbsp;delattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="PicklingError-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="PicklingError-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="PicklingError-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="PicklingError-__setattr__"><strong>__setattr__</strong></a>(self, name, value, /)</dt><dd><span class="code">Implement&nbsp;setattr(self,&nbsp;name,&nbsp;value).</span></dd></dl>
+
+<dl><dt><a name="PicklingError-__setstate__"><strong>__setstate__</strong></a>(...)</dt></dl>
+
+<dl><dt><a name="PicklingError-__str__"><strong>__str__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<dl><dt><a name="PicklingError-add_note"><strong>add_note</strong></a>(...)</dt><dd><span class="code"><a href="builtins.html#Exception">Exception</a>.<a href="#PicklingError-add_note">add_note</a>(note)&nbsp;--<br>
+add&nbsp;a&nbsp;note&nbsp;to&nbsp;the&nbsp;exception</span></dd></dl>
+
+<dl><dt><a name="PicklingError-with_traceback"><strong>with_traceback</strong></a>(...)</dt><dd><span class="code"><a href="builtins.html#Exception">Exception</a>.<a href="#PicklingError-with_traceback">with_traceback</a>(tb)&nbsp;--<br>
+set&nbsp;self.<strong>__traceback__</strong>&nbsp;to&nbsp;tb&nbsp;and&nbsp;return&nbsp;self.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><strong>__cause__</strong></dt>
+<dd><span class="code">exception&nbsp;cause</span></dd>
+</dl>
+<dl><dt><strong>__context__</strong></dt>
+<dd><span class="code">exception&nbsp;context</span></dd>
+</dl>
+<dl><dt><strong>__dict__</strong></dt>
+</dl>
+<dl><dt><strong>__suppress_context__</strong></dt>
+</dl>
+<dl><dt><strong>__traceback__</strong></dt>
+</dl>
+<dl><dt><strong>args</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Unpickler">class <strong>Unpickler</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Unpickler">Unpickler</a>(file,&nbsp;*,&nbsp;fix_imports=True,&nbsp;encoding='ASCII',&nbsp;errors='strict',&nbsp;buffers=())<br>
+&nbsp;<br>
+This&nbsp;takes&nbsp;a&nbsp;binary&nbsp;file&nbsp;for&nbsp;reading&nbsp;a&nbsp;pickle&nbsp;data&nbsp;stream.<br>
+&nbsp;<br>
+The&nbsp;protocol&nbsp;version&nbsp;of&nbsp;the&nbsp;pickle&nbsp;is&nbsp;detected&nbsp;automatically,&nbsp;so&nbsp;no<br>
+protocol&nbsp;argument&nbsp;is&nbsp;needed.&nbsp;&nbsp;Bytes&nbsp;past&nbsp;the&nbsp;pickled&nbsp;<a href="builtins.html#object">object</a>'s<br>
+representation&nbsp;are&nbsp;ignored.<br>
+&nbsp;<br>
+The&nbsp;argument&nbsp;*file*&nbsp;must&nbsp;have&nbsp;two&nbsp;methods,&nbsp;a&nbsp;read()&nbsp;method&nbsp;that&nbsp;takes<br>
+an&nbsp;integer&nbsp;argument,&nbsp;and&nbsp;a&nbsp;readline()&nbsp;method&nbsp;that&nbsp;requires&nbsp;no<br>
+arguments.&nbsp;&nbsp;Both&nbsp;methods&nbsp;should&nbsp;return&nbsp;bytes.&nbsp;&nbsp;Thus&nbsp;*file*&nbsp;can&nbsp;be&nbsp;a<br>
+binary&nbsp;file&nbsp;<a href="builtins.html#object">object</a>&nbsp;opened&nbsp;for&nbsp;reading,&nbsp;an&nbsp;io.BytesIO&nbsp;<a href="builtins.html#object">object</a>,&nbsp;or&nbsp;any<br>
+other&nbsp;custom&nbsp;<a href="builtins.html#object">object</a>&nbsp;that&nbsp;meets&nbsp;this&nbsp;interface.<br>
+&nbsp;<br>
+Optional&nbsp;keyword&nbsp;arguments&nbsp;are&nbsp;*fix_imports*,&nbsp;*encoding*&nbsp;and&nbsp;*errors*,<br>
+which&nbsp;are&nbsp;used&nbsp;to&nbsp;control&nbsp;compatibility&nbsp;support&nbsp;for&nbsp;pickle&nbsp;stream<br>
+generated&nbsp;by&nbsp;Python&nbsp;2.&nbsp;&nbsp;If&nbsp;*fix_imports*&nbsp;is&nbsp;True,&nbsp;pickle&nbsp;will&nbsp;try&nbsp;to<br>
+map&nbsp;the&nbsp;old&nbsp;Python&nbsp;2&nbsp;names&nbsp;to&nbsp;the&nbsp;new&nbsp;names&nbsp;used&nbsp;in&nbsp;Python&nbsp;3.&nbsp;&nbsp;The<br>
+*encoding*&nbsp;and&nbsp;*errors*&nbsp;tell&nbsp;pickle&nbsp;how&nbsp;to&nbsp;decode&nbsp;8-bit&nbsp;string<br>
+instances&nbsp;pickled&nbsp;by&nbsp;Python&nbsp;2;&nbsp;these&nbsp;default&nbsp;to&nbsp;'ASCII'&nbsp;and&nbsp;'strict',<br>
+respectively.&nbsp;&nbsp;The&nbsp;*encoding*&nbsp;can&nbsp;be&nbsp;'bytes'&nbsp;to&nbsp;read&nbsp;these&nbsp;8-bit<br>
+string&nbsp;instances&nbsp;as&nbsp;bytes&nbsp;objects.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Unpickler-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Unpickler-__sizeof__"><strong>__sizeof__</strong></a>(self, /)</dt><dd><span class="code">Returns&nbsp;size&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes.</span></dd></dl>
+
+<dl><dt><a name="Unpickler-find_class"><strong>find_class</strong></a>(self, module_name, global_name, /)</dt><dd><span class="code">Return&nbsp;an&nbsp;<a href="builtins.html#object">object</a>&nbsp;from&nbsp;a&nbsp;specified&nbsp;module.<br>
+&nbsp;<br>
+If&nbsp;necessary,&nbsp;the&nbsp;module&nbsp;will&nbsp;be&nbsp;imported.&nbsp;Subclasses&nbsp;may&nbsp;override<br>
+this&nbsp;method&nbsp;(e.g.&nbsp;to&nbsp;restrict&nbsp;unpickling&nbsp;of&nbsp;arbitrary&nbsp;classes&nbsp;and<br>
+functions).<br>
+&nbsp;<br>
+This&nbsp;method&nbsp;is&nbsp;called&nbsp;whenever&nbsp;a&nbsp;class&nbsp;or&nbsp;a&nbsp;function&nbsp;<a href="builtins.html#object">object</a>&nbsp;is<br>
+needed.&nbsp;&nbsp;Both&nbsp;arguments&nbsp;passed&nbsp;are&nbsp;str&nbsp;objects.</span></dd></dl>
+
+<dl><dt><a name="Unpickler-load"><strong>load</strong></a>(self, /)</dt><dd><span class="code">Load&nbsp;a&nbsp;pickle.<br>
+&nbsp;<br>
+Read&nbsp;a&nbsp;pickled&nbsp;<a href="builtins.html#object">object</a>&nbsp;representation&nbsp;from&nbsp;the&nbsp;open&nbsp;file&nbsp;<a href="builtins.html#object">object</a>&nbsp;given<br>
+in&nbsp;the&nbsp;constructor,&nbsp;and&nbsp;return&nbsp;the&nbsp;reconstituted&nbsp;<a href="builtins.html#object">object</a>&nbsp;hierarchy<br>
+specified&nbsp;therein.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="Unpickler-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>memo</strong></dt>
+</dl>
+<dl><dt><strong>persistent_load</strong></dt>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="UnpicklingError">class <strong>UnpicklingError</strong></a>(<a href="_pickle.html#PickleError">PickleError</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="_pickle.html#UnpicklingError">UnpicklingError</a></dd>
+<dd><a href="_pickle.html#PickleError">PickleError</a></dd>
+<dd><a href="builtins.html#Exception">builtins.Exception</a></dd>
+<dd><a href="builtins.html#BaseException">builtins.BaseException</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Data descriptors inherited from <a href="_pickle.html#PickleError">PickleError</a>:<br>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+<hr>
+Methods inherited from <a href="builtins.html#Exception">builtins.Exception</a>:<br>
+<dl><dt><a name="UnpicklingError-__init__"><strong>__init__</strong></a>(self, /, *args, **kwargs)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Static methods inherited from <a href="builtins.html#Exception">builtins.Exception</a>:<br>
+<dl><dt><a name="UnpicklingError-__new__"><strong>__new__</strong></a>(*args, **kwargs)<span class="grey"><span class="heading-text"> class method of <a href="builtins.html#Exception">builtins.Exception</a></span></span></dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<hr>
+Methods inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><a name="UnpicklingError-__delattr__"><strong>__delattr__</strong></a>(self, name, /)</dt><dd><span class="code">Implement&nbsp;delattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="UnpicklingError-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="UnpicklingError-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Helper&nbsp;for&nbsp;pickle.</span></dd></dl>
+
+<dl><dt><a name="UnpicklingError-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="UnpicklingError-__setattr__"><strong>__setattr__</strong></a>(self, name, value, /)</dt><dd><span class="code">Implement&nbsp;setattr(self,&nbsp;name,&nbsp;value).</span></dd></dl>
+
+<dl><dt><a name="UnpicklingError-__setstate__"><strong>__setstate__</strong></a>(...)</dt></dl>
+
+<dl><dt><a name="UnpicklingError-__str__"><strong>__str__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<dl><dt><a name="UnpicklingError-add_note"><strong>add_note</strong></a>(...)</dt><dd><span class="code"><a href="builtins.html#Exception">Exception</a>.<a href="#UnpicklingError-add_note">add_note</a>(note)&nbsp;--<br>
+add&nbsp;a&nbsp;note&nbsp;to&nbsp;the&nbsp;exception</span></dd></dl>
+
+<dl><dt><a name="UnpicklingError-with_traceback"><strong>with_traceback</strong></a>(...)</dt><dd><span class="code"><a href="builtins.html#Exception">Exception</a>.<a href="#UnpicklingError-with_traceback">with_traceback</a>(tb)&nbsp;--<br>
+set&nbsp;self.<strong>__traceback__</strong>&nbsp;to&nbsp;tb&nbsp;and&nbsp;return&nbsp;self.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="builtins.html#BaseException">builtins.BaseException</a>:<br>
+<dl><dt><strong>__cause__</strong></dt>
+<dd><span class="code">exception&nbsp;cause</span></dd>
+</dl>
+<dl><dt><strong>__context__</strong></dt>
+<dd><span class="code">exception&nbsp;context</span></dd>
+</dl>
+<dl><dt><strong>__dict__</strong></dt>
+</dl>
+<dl><dt><strong>__suppress_context__</strong></dt>
+</dl>
+<dl><dt><strong>__traceback__</strong></dt>
+</dl>
+<dl><dt><strong>args</strong></dt>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-dump"><strong>dump</strong></a>(obj, file, protocol=None, *, fix_imports=True, buffer_callback=None)</dt><dd><span class="code">Write&nbsp;a&nbsp;pickled&nbsp;representation&nbsp;of&nbsp;obj&nbsp;to&nbsp;the&nbsp;open&nbsp;file&nbsp;<a href="builtins.html#object">object</a>&nbsp;file.<br>
+&nbsp;<br>
+This&nbsp;is&nbsp;equivalent&nbsp;to&nbsp;``<a href="#Pickler">Pickler</a>(file,&nbsp;protocol).<a href="#-dump">dump</a>(obj)``,&nbsp;but&nbsp;may<br>
+be&nbsp;more&nbsp;efficient.<br>
+&nbsp;<br>
+The&nbsp;optional&nbsp;*protocol*&nbsp;argument&nbsp;tells&nbsp;the&nbsp;pickler&nbsp;to&nbsp;use&nbsp;the&nbsp;given<br>
+protocol;&nbsp;supported&nbsp;protocols&nbsp;are&nbsp;0,&nbsp;1,&nbsp;2,&nbsp;3,&nbsp;4&nbsp;and&nbsp;5.&nbsp;&nbsp;The&nbsp;default<br>
+protocol&nbsp;is&nbsp;4.&nbsp;It&nbsp;was&nbsp;introduced&nbsp;in&nbsp;Python&nbsp;3.4,&nbsp;and&nbsp;is&nbsp;incompatible<br>
+with&nbsp;previous&nbsp;versions.<br>
+&nbsp;<br>
+Specifying&nbsp;a&nbsp;negative&nbsp;protocol&nbsp;version&nbsp;selects&nbsp;the&nbsp;highest&nbsp;protocol<br>
+version&nbsp;supported.&nbsp;&nbsp;The&nbsp;higher&nbsp;the&nbsp;protocol&nbsp;used,&nbsp;the&nbsp;more&nbsp;recent&nbsp;the<br>
+version&nbsp;of&nbsp;Python&nbsp;needed&nbsp;to&nbsp;read&nbsp;the&nbsp;pickle&nbsp;produced.<br>
+&nbsp;<br>
+The&nbsp;*file*&nbsp;argument&nbsp;must&nbsp;have&nbsp;a&nbsp;write()&nbsp;method&nbsp;that&nbsp;accepts&nbsp;a&nbsp;single<br>
+bytes&nbsp;argument.&nbsp;&nbsp;It&nbsp;can&nbsp;thus&nbsp;be&nbsp;a&nbsp;file&nbsp;<a href="builtins.html#object">object</a>&nbsp;opened&nbsp;for&nbsp;binary<br>
+writing,&nbsp;an&nbsp;io.BytesIO&nbsp;instance,&nbsp;or&nbsp;any&nbsp;other&nbsp;custom&nbsp;<a href="builtins.html#object">object</a>&nbsp;that&nbsp;meets<br>
+this&nbsp;interface.<br>
+&nbsp;<br>
+If&nbsp;*fix_imports*&nbsp;is&nbsp;True&nbsp;and&nbsp;protocol&nbsp;is&nbsp;less&nbsp;than&nbsp;3,&nbsp;pickle&nbsp;will&nbsp;try<br>
+to&nbsp;map&nbsp;the&nbsp;new&nbsp;Python&nbsp;3&nbsp;names&nbsp;to&nbsp;the&nbsp;old&nbsp;module&nbsp;names&nbsp;used&nbsp;in&nbsp;Python<br>
+2,&nbsp;so&nbsp;that&nbsp;the&nbsp;pickle&nbsp;data&nbsp;stream&nbsp;is&nbsp;readable&nbsp;with&nbsp;Python&nbsp;2.<br>
+&nbsp;<br>
+If&nbsp;*buffer_callback*&nbsp;is&nbsp;None&nbsp;(the&nbsp;default),&nbsp;buffer&nbsp;views&nbsp;are&nbsp;serialized<br>
+into&nbsp;*file*&nbsp;as&nbsp;part&nbsp;of&nbsp;the&nbsp;pickle&nbsp;stream.&nbsp;&nbsp;It&nbsp;is&nbsp;an&nbsp;error&nbsp;if<br>
+*buffer_callback*&nbsp;is&nbsp;not&nbsp;None&nbsp;and&nbsp;*protocol*&nbsp;is&nbsp;None&nbsp;or&nbsp;smaller&nbsp;than&nbsp;5.</span></dd></dl>
+ <dl><dt><a name="-dumps"><strong>dumps</strong></a>(obj, protocol=None, *, fix_imports=True, buffer_callback=None)</dt><dd><span class="code">Return&nbsp;the&nbsp;pickled&nbsp;representation&nbsp;of&nbsp;the&nbsp;<a href="builtins.html#object">object</a>&nbsp;as&nbsp;a&nbsp;bytes&nbsp;<a href="builtins.html#object">object</a>.<br>
+&nbsp;<br>
+The&nbsp;optional&nbsp;*protocol*&nbsp;argument&nbsp;tells&nbsp;the&nbsp;pickler&nbsp;to&nbsp;use&nbsp;the&nbsp;given<br>
+protocol;&nbsp;supported&nbsp;protocols&nbsp;are&nbsp;0,&nbsp;1,&nbsp;2,&nbsp;3,&nbsp;4&nbsp;and&nbsp;5.&nbsp;&nbsp;The&nbsp;default<br>
+protocol&nbsp;is&nbsp;4.&nbsp;It&nbsp;was&nbsp;introduced&nbsp;in&nbsp;Python&nbsp;3.4,&nbsp;and&nbsp;is&nbsp;incompatible<br>
+with&nbsp;previous&nbsp;versions.<br>
+&nbsp;<br>
+Specifying&nbsp;a&nbsp;negative&nbsp;protocol&nbsp;version&nbsp;selects&nbsp;the&nbsp;highest&nbsp;protocol<br>
+version&nbsp;supported.&nbsp;&nbsp;The&nbsp;higher&nbsp;the&nbsp;protocol&nbsp;used,&nbsp;the&nbsp;more&nbsp;recent&nbsp;the<br>
+version&nbsp;of&nbsp;Python&nbsp;needed&nbsp;to&nbsp;read&nbsp;the&nbsp;pickle&nbsp;produced.<br>
+&nbsp;<br>
+If&nbsp;*fix_imports*&nbsp;is&nbsp;True&nbsp;and&nbsp;*protocol*&nbsp;is&nbsp;less&nbsp;than&nbsp;3,&nbsp;pickle&nbsp;will<br>
+try&nbsp;to&nbsp;map&nbsp;the&nbsp;new&nbsp;Python&nbsp;3&nbsp;names&nbsp;to&nbsp;the&nbsp;old&nbsp;module&nbsp;names&nbsp;used&nbsp;in<br>
+Python&nbsp;2,&nbsp;so&nbsp;that&nbsp;the&nbsp;pickle&nbsp;data&nbsp;stream&nbsp;is&nbsp;readable&nbsp;with&nbsp;Python&nbsp;2.<br>
+&nbsp;<br>
+If&nbsp;*buffer_callback*&nbsp;is&nbsp;None&nbsp;(the&nbsp;default),&nbsp;buffer&nbsp;views&nbsp;are&nbsp;serialized<br>
+into&nbsp;*file*&nbsp;as&nbsp;part&nbsp;of&nbsp;the&nbsp;pickle&nbsp;stream.&nbsp;&nbsp;It&nbsp;is&nbsp;an&nbsp;error&nbsp;if<br>
+*buffer_callback*&nbsp;is&nbsp;not&nbsp;None&nbsp;and&nbsp;*protocol*&nbsp;is&nbsp;None&nbsp;or&nbsp;smaller&nbsp;than&nbsp;5.</span></dd></dl>
+ <dl><dt><a name="-load"><strong>load</strong></a>(file, *, fix_imports=True, encoding='ASCII', errors='strict', buffers=())</dt><dd><span class="code">Read&nbsp;and&nbsp;return&nbsp;an&nbsp;<a href="builtins.html#object">object</a>&nbsp;from&nbsp;the&nbsp;pickle&nbsp;data&nbsp;stored&nbsp;in&nbsp;a&nbsp;file.<br>
+&nbsp;<br>
+This&nbsp;is&nbsp;equivalent&nbsp;to&nbsp;``<a href="#Unpickler">Unpickler</a>(file).<a href="#-load">load</a>()``,&nbsp;but&nbsp;may&nbsp;be&nbsp;more<br>
+efficient.<br>
+&nbsp;<br>
+The&nbsp;protocol&nbsp;version&nbsp;of&nbsp;the&nbsp;pickle&nbsp;is&nbsp;detected&nbsp;automatically,&nbsp;so&nbsp;no<br>
+protocol&nbsp;argument&nbsp;is&nbsp;needed.&nbsp;&nbsp;Bytes&nbsp;past&nbsp;the&nbsp;pickled&nbsp;<a href="builtins.html#object">object</a>'s<br>
+representation&nbsp;are&nbsp;ignored.<br>
+&nbsp;<br>
+The&nbsp;argument&nbsp;*file*&nbsp;must&nbsp;have&nbsp;two&nbsp;methods,&nbsp;a&nbsp;read()&nbsp;method&nbsp;that&nbsp;takes<br>
+an&nbsp;integer&nbsp;argument,&nbsp;and&nbsp;a&nbsp;readline()&nbsp;method&nbsp;that&nbsp;requires&nbsp;no<br>
+arguments.&nbsp;&nbsp;Both&nbsp;methods&nbsp;should&nbsp;return&nbsp;bytes.&nbsp;&nbsp;Thus&nbsp;*file*&nbsp;can&nbsp;be&nbsp;a<br>
+binary&nbsp;file&nbsp;<a href="builtins.html#object">object</a>&nbsp;opened&nbsp;for&nbsp;reading,&nbsp;an&nbsp;io.BytesIO&nbsp;<a href="builtins.html#object">object</a>,&nbsp;or&nbsp;any<br>
+other&nbsp;custom&nbsp;<a href="builtins.html#object">object</a>&nbsp;that&nbsp;meets&nbsp;this&nbsp;interface.<br>
+&nbsp;<br>
+Optional&nbsp;keyword&nbsp;arguments&nbsp;are&nbsp;*fix_imports*,&nbsp;*encoding*&nbsp;and&nbsp;*errors*,<br>
+which&nbsp;are&nbsp;used&nbsp;to&nbsp;control&nbsp;compatibility&nbsp;support&nbsp;for&nbsp;pickle&nbsp;stream<br>
+generated&nbsp;by&nbsp;Python&nbsp;2.&nbsp;&nbsp;If&nbsp;*fix_imports*&nbsp;is&nbsp;True,&nbsp;pickle&nbsp;will&nbsp;try&nbsp;to<br>
+map&nbsp;the&nbsp;old&nbsp;Python&nbsp;2&nbsp;names&nbsp;to&nbsp;the&nbsp;new&nbsp;names&nbsp;used&nbsp;in&nbsp;Python&nbsp;3.&nbsp;&nbsp;The<br>
+*encoding*&nbsp;and&nbsp;*errors*&nbsp;tell&nbsp;pickle&nbsp;how&nbsp;to&nbsp;decode&nbsp;8-bit&nbsp;string<br>
+instances&nbsp;pickled&nbsp;by&nbsp;Python&nbsp;2;&nbsp;these&nbsp;default&nbsp;to&nbsp;'ASCII'&nbsp;and&nbsp;'strict',<br>
+respectively.&nbsp;&nbsp;The&nbsp;*encoding*&nbsp;can&nbsp;be&nbsp;'bytes'&nbsp;to&nbsp;read&nbsp;these&nbsp;8-bit<br>
+string&nbsp;instances&nbsp;as&nbsp;bytes&nbsp;objects.</span></dd></dl>
+ <dl><dt><a name="-loads"><strong>loads</strong></a>(data, /, *, fix_imports=True, encoding='ASCII', errors='strict', buffers=())</dt><dd><span class="code">Read&nbsp;and&nbsp;return&nbsp;an&nbsp;<a href="builtins.html#object">object</a>&nbsp;from&nbsp;the&nbsp;given&nbsp;pickle&nbsp;data.<br>
+&nbsp;<br>
+The&nbsp;protocol&nbsp;version&nbsp;of&nbsp;the&nbsp;pickle&nbsp;is&nbsp;detected&nbsp;automatically,&nbsp;so&nbsp;no<br>
+protocol&nbsp;argument&nbsp;is&nbsp;needed.&nbsp;&nbsp;Bytes&nbsp;past&nbsp;the&nbsp;pickled&nbsp;<a href="builtins.html#object">object</a>'s<br>
+representation&nbsp;are&nbsp;ignored.<br>
+&nbsp;<br>
+Optional&nbsp;keyword&nbsp;arguments&nbsp;are&nbsp;*fix_imports*,&nbsp;*encoding*&nbsp;and&nbsp;*errors*,<br>
+which&nbsp;are&nbsp;used&nbsp;to&nbsp;control&nbsp;compatibility&nbsp;support&nbsp;for&nbsp;pickle&nbsp;stream<br>
+generated&nbsp;by&nbsp;Python&nbsp;2.&nbsp;&nbsp;If&nbsp;*fix_imports*&nbsp;is&nbsp;True,&nbsp;pickle&nbsp;will&nbsp;try&nbsp;to<br>
+map&nbsp;the&nbsp;old&nbsp;Python&nbsp;2&nbsp;names&nbsp;to&nbsp;the&nbsp;new&nbsp;names&nbsp;used&nbsp;in&nbsp;Python&nbsp;3.&nbsp;&nbsp;The<br>
+*encoding*&nbsp;and&nbsp;*errors*&nbsp;tell&nbsp;pickle&nbsp;how&nbsp;to&nbsp;decode&nbsp;8-bit&nbsp;string<br>
+instances&nbsp;pickled&nbsp;by&nbsp;Python&nbsp;2;&nbsp;these&nbsp;default&nbsp;to&nbsp;'ASCII'&nbsp;and&nbsp;'strict',<br>
+respectively.&nbsp;&nbsp;The&nbsp;*encoding*&nbsp;can&nbsp;be&nbsp;'bytes'&nbsp;to&nbsp;read&nbsp;these&nbsp;8-bit<br>
+string&nbsp;instances&nbsp;as&nbsp;bytes&nbsp;objects.</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ADDITEMS</strong> = b'\x90'<br>
+<strong>APPEND</strong> = b'a'<br>
+<strong>APPENDS</strong> = b'e'<br>
+<strong>BINBYTES</strong> = b'B'<br>
+<strong>BINBYTES8</strong> = b'\x8e'<br>
+<strong>BINFLOAT</strong> = b'G'<br>
+<strong>BINGET</strong> = b'h'<br>
+<strong>BININT</strong> = b'J'<br>
+<strong>BININT1</strong> = b'K'<br>
+<strong>BININT2</strong> = b'M'<br>
+<strong>BINPERSID</strong> = b'Q'<br>
+<strong>BINPUT</strong> = b'q'<br>
+<strong>BINSTRING</strong> = b'T'<br>
+<strong>BINUNICODE</strong> = b'X'<br>
+<strong>BINUNICODE8</strong> = b'\x8d'<br>
+<strong>BUILD</strong> = b'b'<br>
+<strong>BYTEARRAY8</strong> = b'\x96'<br>
+<strong>DEFAULT_PROTOCOL</strong> = 4<br>
+<strong>DICT</strong> = b'd'<br>
+<strong>DUP</strong> = b'2'<br>
+<strong>EMPTY_DICT</strong> = b'}'<br>
+<strong>EMPTY_LIST</strong> = b']'<br>
+<strong>EMPTY_SET</strong> = b'\x8f'<br>
+<strong>EMPTY_TUPLE</strong> = b')'<br>
+<strong>EXT1</strong> = b'\x82'<br>
+<strong>EXT2</strong> = b'\x83'<br>
+<strong>EXT4</strong> = b'\x84'<br>
+<strong>FALSE</strong> = b'I00\n'<br>
+<strong>FLOAT</strong> = b'F'<br>
+<strong>FRAME</strong> = b'\x95'<br>
+<strong>FROZENSET</strong> = b'\x91'<br>
+<strong>GET</strong> = b'g'<br>
+<strong>GLOBAL</strong> = b'c'<br>
+<strong>HIGHEST_PROTOCOL</strong> = 5<br>
+<strong>INST</strong> = b'i'<br>
+<strong>INT</strong> = b'I'<br>
+<strong>LIST</strong> = b'l'<br>
+<strong>LONG</strong> = b'L'<br>
+<strong>LONG1</strong> = b'\x8a'<br>
+<strong>LONG4</strong> = b'\x8b'<br>
+<strong>LONG_BINGET</strong> = b'j'<br>
+<strong>LONG_BINPUT</strong> = b'r'<br>
+<strong>MARK</strong> = b'('<br>
+<strong>MEMOIZE</strong> = b'\x94'<br>
+<strong>NEWFALSE</strong> = b'\x89'<br>
+<strong>NEWOBJ</strong> = b'\x81'<br>
+<strong>NEWOBJ_EX</strong> = b'\x92'<br>
+<strong>NEWTRUE</strong> = b'\x88'<br>
+<strong>NEXT_BUFFER</strong> = b'\x97'<br>
+<strong>NONE</strong> = b'N'<br>
+<strong>OBJ</strong> = b'o'<br>
+<strong>PERSID</strong> = b'P'<br>
+<strong>POP</strong> = b'0'<br>
+<strong>POP_MARK</strong> = b'1'<br>
+<strong>PROTO</strong> = b'\x80'<br>
+<strong>PUT</strong> = b'p'<br>
+<strong>READONLY_BUFFER</strong> = b'\x98'<br>
+<strong>REDUCE</strong> = b'R'<br>
+<strong>SETITEM</strong> = b's'<br>
+<strong>SETITEMS</strong> = b'u'<br>
+<strong>SHORT_BINBYTES</strong> = b'C'<br>
+<strong>SHORT_BINSTRING</strong> = b'U'<br>
+<strong>SHORT_BINUNICODE</strong> = b'\x8c'<br>
+<strong>STACK_GLOBAL</strong> = b'\x93'<br>
+<strong>STOP</strong> = b'.'<br>
+<strong>STRING</strong> = b'S'<br>
+<strong>TRUE</strong> = b'I01\n'<br>
+<strong>TUPLE</strong> = b't'<br>
+<strong>TUPLE1</strong> = b'\x85'<br>
+<strong>TUPLE2</strong> = b'\x86'<br>
+<strong>TUPLE3</strong> = b'\x87'<br>
+<strong>UNICODE</strong> = b'V'<br>
+<strong>__all__</strong> = ['PickleError', 'PicklingError', 'UnpicklingError', 'Pickler', 'Unpickler', 'dump', 'dumps', 'load', 'loads', 'PickleBuffer', 'ADDITEMS', 'APPEND', 'APPENDS', 'BINBYTES', 'BINBYTES8', 'BINFLOAT', 'BINGET', 'BININT', 'BININT1', 'BININT2', ...]</td></tr></table>

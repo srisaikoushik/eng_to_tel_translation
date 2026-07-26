@@ -1,0 +1,30 @@
+Andrej Karpathy — Neural Networks: Zero to Hero
+YouTube Playlist: https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ
+
+01_micrograd_backprop.mp4
+  Title : The spelled-out intro to neural networks and backpropagation: building micrograd
+  URL   : https://www.youtube.com/watch?v=VMj-3S1tku0
+
+02_makemore_bigram.mp4
+  Title : The spelled-out intro to language modeling: building makemore
+  URL   : https://www.youtube.com/watch?v=PaCmpygFfXo
+
+03_makemore_mlp.mp4
+  Title : Building makemore Part 2: MLP
+  URL   : https://www.youtube.com/watch?v=TCH_1BHY58I
+
+04_makemore_batchnorm.mp4
+  Title : Building makemore Part 3: Activations & Gradients, BatchNorm
+  URL   : https://www.youtube.com/watch?v=P6sfmUTpUmc
+
+05_makemore_wavenet.mp4
+  Title : Building makemore Part 4: Becoming a Backprop Ninja
+  URL   : https://www.youtube.com/watch?v=q8SA3rM6ckI
+
+06_gpt_from_scratch.mp4
+  Title : Let's build GPT: from scratch, in code, spelled out
+  URL   : https://www.youtube.com/watch?v=kCc8FmEb1nY
+
+07_tokenization.mp4
+  Title : Let's build the GPT Tokenizer
+  URL   : https://www.youtube.com/watch?v=zduSFxRajkE

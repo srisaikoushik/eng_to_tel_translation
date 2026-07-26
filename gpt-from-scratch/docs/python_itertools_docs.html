@@ -1,0 +1,584 @@
+Python Library Documentation: built-in module itertools
+
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">itertools</strong></td>
+<td class="extra"><a href=".">index</a><br>(built-in)</td></tr></table>
+    <p><span class="code">Functional&nbsp;tools&nbsp;for&nbsp;creating&nbsp;and&nbsp;using&nbsp;iterators.<br>
+&nbsp;<br>
+Infinite&nbsp;iterators:<br>
+<a href="#count">count</a>(start=0,&nbsp;step=1)&nbsp;--&gt;&nbsp;start,&nbsp;start+step,&nbsp;start+2*step,&nbsp;...<br>
+<a href="#cycle">cycle</a>(p)&nbsp;--&gt;&nbsp;p0,&nbsp;p1,&nbsp;...&nbsp;plast,&nbsp;p0,&nbsp;p1,&nbsp;...<br>
+<a href="#repeat">repeat</a>(elem&nbsp;[,n])&nbsp;--&gt;&nbsp;elem,&nbsp;elem,&nbsp;elem,&nbsp;...&nbsp;endlessly&nbsp;or&nbsp;up&nbsp;to&nbsp;n&nbsp;times<br>
+&nbsp;<br>
+Iterators&nbsp;terminating&nbsp;on&nbsp;the&nbsp;shortest&nbsp;input&nbsp;sequence:<br>
+<a href="#accumulate">accumulate</a>(p[,&nbsp;func])&nbsp;--&gt;&nbsp;p0,&nbsp;p0+p1,&nbsp;p0+p1+p2<br>
+<a href="#chain">chain</a>(p,&nbsp;q,&nbsp;...)&nbsp;--&gt;&nbsp;p0,&nbsp;p1,&nbsp;...&nbsp;plast,&nbsp;q0,&nbsp;q1,&nbsp;...<br>
+<a href="#chain">chain</a>.from_iterable([p,&nbsp;q,&nbsp;...])&nbsp;--&gt;&nbsp;p0,&nbsp;p1,&nbsp;...&nbsp;plast,&nbsp;q0,&nbsp;q1,&nbsp;...<br>
+<a href="#compress">compress</a>(data,&nbsp;selectors)&nbsp;--&gt;&nbsp;(d[0]&nbsp;if&nbsp;s[0]),&nbsp;(d[1]&nbsp;if&nbsp;s[1]),&nbsp;...<br>
+<a href="#dropwhile">dropwhile</a>(pred,&nbsp;seq)&nbsp;--&gt;&nbsp;seq[n],&nbsp;seq[n+1],&nbsp;starting&nbsp;when&nbsp;pred&nbsp;fails<br>
+<a href="#groupby">groupby</a>(iterable[,&nbsp;keyfunc])&nbsp;--&gt;&nbsp;sub-iterators&nbsp;grouped&nbsp;by&nbsp;value&nbsp;of&nbsp;keyfunc(v)<br>
+<a href="#filterfalse">filterfalse</a>(pred,&nbsp;seq)&nbsp;--&gt;&nbsp;elements&nbsp;of&nbsp;seq&nbsp;where&nbsp;pred(elem)&nbsp;is&nbsp;False<br>
+<a href="#islice">islice</a>(seq,&nbsp;[start,]&nbsp;stop&nbsp;[,&nbsp;step])&nbsp;--&gt;&nbsp;elements&nbsp;from<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq[start:stop:step]<br>
+<a href="#pairwise">pairwise</a>(s)&nbsp;--&gt;&nbsp;(s[0],s[1]),&nbsp;(s[1],s[2]),&nbsp;(s[2],&nbsp;s[3]),&nbsp;...<br>
+<a href="#starmap">starmap</a>(fun,&nbsp;seq)&nbsp;--&gt;&nbsp;fun(*seq[0]),&nbsp;fun(*seq[1]),&nbsp;...<br>
+<a href="#-tee">tee</a>(it,&nbsp;n=2)&nbsp;--&gt;&nbsp;(it1,&nbsp;it2&nbsp;,&nbsp;...&nbsp;itn)&nbsp;splits&nbsp;one&nbsp;iterator&nbsp;into&nbsp;n<br>
+<a href="#takewhile">takewhile</a>(pred,&nbsp;seq)&nbsp;--&gt;&nbsp;seq[0],&nbsp;seq[1],&nbsp;until&nbsp;pred&nbsp;fails<br>
+<a href="#zip_longest">zip_longest</a>(p,&nbsp;q,&nbsp;...)&nbsp;--&gt;&nbsp;(p[0],&nbsp;q[0]),&nbsp;(p[1],&nbsp;q[1]),&nbsp;...<br>
+&nbsp;<br>
+Combinatoric&nbsp;generators:<br>
+<a href="#product">product</a>(p,&nbsp;q,&nbsp;...&nbsp;[<a href="#repeat">repeat</a>=1])&nbsp;--&gt;&nbsp;cartesian&nbsp;<a href="#product">product</a><br>
+<a href="#permutations">permutations</a>(p[,&nbsp;r])<br>
+<a href="#combinations">combinations</a>(p,&nbsp;r)<br>
+<a href="#combinations_with_replacement">combinations_with_replacement</a>(p,&nbsp;r)</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="itertools.html#accumulate">accumulate</a>
+</dt><dt class="heading-text"><a href="itertools.html#chain">chain</a>
+</dt><dt class="heading-text"><a href="itertools.html#combinations">combinations</a>
+</dt><dt class="heading-text"><a href="itertools.html#combinations_with_replacement">combinations_with_replacement</a>
+</dt><dt class="heading-text"><a href="itertools.html#compress">compress</a>
+</dt><dt class="heading-text"><a href="itertools.html#count">count</a>
+</dt><dt class="heading-text"><a href="itertools.html#cycle">cycle</a>
+</dt><dt class="heading-text"><a href="itertools.html#dropwhile">dropwhile</a>
+</dt><dt class="heading-text"><a href="itertools.html#filterfalse">filterfalse</a>
+</dt><dt class="heading-text"><a href="itertools.html#groupby">groupby</a>
+</dt><dt class="heading-text"><a href="itertools.html#islice">islice</a>
+</dt><dt class="heading-text"><a href="itertools.html#pairwise">pairwise</a>
+</dt><dt class="heading-text"><a href="itertools.html#permutations">permutations</a>
+</dt><dt class="heading-text"><a href="itertools.html#product">product</a>
+</dt><dt class="heading-text"><a href="itertools.html#repeat">repeat</a>
+</dt><dt class="heading-text"><a href="itertools.html#starmap">starmap</a>
+</dt><dt class="heading-text"><a href="itertools.html#takewhile">takewhile</a>
+</dt><dt class="heading-text"><a href="itertools.html#zip_longest">zip_longest</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="accumulate">class <strong>accumulate</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#accumulate">accumulate</a>(iterable,&nbsp;func=None,&nbsp;*,&nbsp;initial=None)<br>
+&nbsp;<br>
+Return&nbsp;series&nbsp;of&nbsp;accumulated&nbsp;sums&nbsp;(or&nbsp;other&nbsp;binary&nbsp;function&nbsp;results).<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="accumulate-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="accumulate-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="accumulate-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="accumulate-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="accumulate-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="accumulate-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="chain">class <strong>chain</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#chain">chain</a>(*iterables)&nbsp;--&gt;&nbsp;<a href="#chain">chain</a>&nbsp;<a href="builtins.html#object">object</a><br>
+&nbsp;<br>
+Return&nbsp;a&nbsp;<a href="#chain">chain</a>&nbsp;<a href="builtins.html#object">object</a>&nbsp;whose&nbsp;.<a href="#chain-__next__">__next__</a>()&nbsp;method&nbsp;returns&nbsp;elements&nbsp;from&nbsp;the<br>
+first&nbsp;iterable&nbsp;until&nbsp;it&nbsp;is&nbsp;exhausted,&nbsp;then&nbsp;elements&nbsp;from&nbsp;the&nbsp;next<br>
+iterable,&nbsp;until&nbsp;all&nbsp;of&nbsp;the&nbsp;iterables&nbsp;are&nbsp;exhausted.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="chain-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="chain-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="chain-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="chain-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="chain-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<hr>
+Class methods defined here:<br>
+<dl><dt><a name="chain-__class_getitem__"><strong>__class_getitem__</strong></a>(...)</dt><dd><span class="code">See&nbsp;<a href="https://peps.python.org/pep-0585/">PEP&nbsp;585</a></span></dd></dl>
+
+<dl><dt><a name="chain-from_iterable"><strong>from_iterable</strong></a>(iterable, /)</dt><dd><span class="code">Alternative&nbsp;<a href="#chain">chain</a>()&nbsp;constructor&nbsp;taking&nbsp;a&nbsp;single&nbsp;iterable&nbsp;argument&nbsp;that&nbsp;evaluates&nbsp;lazily.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="chain-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="combinations">class <strong>combinations</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#combinations">combinations</a>(iterable,&nbsp;r)<br>
+&nbsp;<br>
+Return&nbsp;successive&nbsp;r-length&nbsp;<a href="#combinations">combinations</a>&nbsp;of&nbsp;elements&nbsp;in&nbsp;the&nbsp;iterable.<br>
+&nbsp;<br>
+<a href="#combinations">combinations</a>(range(4),&nbsp;3)&nbsp;--&gt;&nbsp;(0,1,2),&nbsp;(0,1,3),&nbsp;(0,2,3),&nbsp;(1,2,3)<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="combinations-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="combinations-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="combinations-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="combinations-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="combinations-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<dl><dt><a name="combinations-__sizeof__"><strong>__sizeof__</strong></a>(...)</dt><dd><span class="code">Returns&nbsp;size&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="combinations-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="combinations_with_replacement">class <strong>combinations_with_replacement</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#combinations_with_replacement">combinations_with_replacement</a>(iterable,&nbsp;r)<br>
+&nbsp;<br>
+Return&nbsp;successive&nbsp;r-length&nbsp;<a href="#combinations">combinations</a>&nbsp;of&nbsp;elements&nbsp;in&nbsp;the&nbsp;iterable&nbsp;allowing&nbsp;individual&nbsp;elements&nbsp;to&nbsp;have&nbsp;successive&nbsp;repeats.<br>
+&nbsp;<br>
+<a href="#combinations_with_replacement">combinations_with_replacement</a>('ABC',&nbsp;2)&nbsp;--&gt;&nbsp;('A','A'),&nbsp;('A','B'),&nbsp;('A','C'),&nbsp;('B','B'),&nbsp;('B','C'),&nbsp;('C','C')<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="combinations_with_replacement-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="combinations_with_replacement-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="combinations_with_replacement-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="combinations_with_replacement-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="combinations_with_replacement-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<dl><dt><a name="combinations_with_replacement-__sizeof__"><strong>__sizeof__</strong></a>(...)</dt><dd><span class="code">Returns&nbsp;size&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="combinations_with_replacement-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="compress">class <strong>compress</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#compress">compress</a>(data,&nbsp;selectors)<br>
+&nbsp;<br>
+Return&nbsp;data&nbsp;elements&nbsp;corresponding&nbsp;to&nbsp;true&nbsp;selector&nbsp;elements.<br>
+&nbsp;<br>
+Forms&nbsp;a&nbsp;shorter&nbsp;iterator&nbsp;from&nbsp;selected&nbsp;data&nbsp;elements&nbsp;using&nbsp;the&nbsp;selectors&nbsp;to<br>
+choose&nbsp;the&nbsp;data&nbsp;elements.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="compress-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="compress-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="compress-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="compress-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="compress-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="count">class <strong>count</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#count">count</a>(start=0,&nbsp;step=1)<br>
+&nbsp;<br>
+Return&nbsp;a&nbsp;<a href="#count">count</a>&nbsp;<a href="builtins.html#object">object</a>&nbsp;whose&nbsp;.<a href="#count-__next__">__next__</a>()&nbsp;method&nbsp;returns&nbsp;consecutive&nbsp;values.<br>
+&nbsp;<br>
+Equivalent&nbsp;to:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;def&nbsp;<a href="#count">count</a>(firstval=0,&nbsp;step=1):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x&nbsp;=&nbsp;firstval<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while&nbsp;1:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;yield&nbsp;x<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x&nbsp;+=&nbsp;step<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="count-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="count-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="count-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="count-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="count-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="count-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="cycle">class <strong>cycle</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#cycle">cycle</a>(iterable,&nbsp;/)<br>
+&nbsp;<br>
+Return&nbsp;elements&nbsp;from&nbsp;the&nbsp;iterable&nbsp;until&nbsp;it&nbsp;is&nbsp;exhausted.&nbsp;Then&nbsp;<a href="#repeat">repeat</a>&nbsp;the&nbsp;sequence&nbsp;indefinitely.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="cycle-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="cycle-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="cycle-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="cycle-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="cycle-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="cycle-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="dropwhile">class <strong>dropwhile</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#dropwhile">dropwhile</a>(predicate,&nbsp;iterable,&nbsp;/)<br>
+&nbsp;<br>
+Drop&nbsp;items&nbsp;from&nbsp;the&nbsp;iterable&nbsp;while&nbsp;predicate(item)&nbsp;is&nbsp;true.<br>
+&nbsp;<br>
+Afterwards,&nbsp;return&nbsp;every&nbsp;element&nbsp;until&nbsp;the&nbsp;iterable&nbsp;is&nbsp;exhausted.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="dropwhile-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="dropwhile-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="dropwhile-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="dropwhile-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="dropwhile-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="dropwhile-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="filterfalse">class <strong>filterfalse</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#filterfalse">filterfalse</a>(function,&nbsp;iterable,&nbsp;/)<br>
+&nbsp;<br>
+Return&nbsp;those&nbsp;items&nbsp;of&nbsp;iterable&nbsp;for&nbsp;which&nbsp;function(item)&nbsp;is&nbsp;false.<br>
+&nbsp;<br>
+If&nbsp;function&nbsp;is&nbsp;None,&nbsp;return&nbsp;the&nbsp;items&nbsp;that&nbsp;are&nbsp;false.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="filterfalse-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="filterfalse-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="filterfalse-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="filterfalse-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="filterfalse-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="groupby">class <strong>groupby</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#groupby">groupby</a>(iterable,&nbsp;key=None)<br>
+&nbsp;<br>
+make&nbsp;an&nbsp;iterator&nbsp;that&nbsp;returns&nbsp;consecutive&nbsp;keys&nbsp;and&nbsp;groups&nbsp;from&nbsp;the&nbsp;iterable<br>
+&nbsp;<br>
+iterable<br>
+&nbsp;&nbsp;Elements&nbsp;to&nbsp;divide&nbsp;into&nbsp;groups&nbsp;according&nbsp;to&nbsp;the&nbsp;key&nbsp;function.<br>
+key<br>
+&nbsp;&nbsp;A&nbsp;function&nbsp;for&nbsp;computing&nbsp;the&nbsp;group&nbsp;category&nbsp;for&nbsp;each&nbsp;element.<br>
+&nbsp;&nbsp;If&nbsp;the&nbsp;key&nbsp;function&nbsp;is&nbsp;not&nbsp;specified&nbsp;or&nbsp;is&nbsp;None,&nbsp;the&nbsp;element&nbsp;itself<br>
+&nbsp;&nbsp;is&nbsp;used&nbsp;for&nbsp;grouping.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="groupby-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="groupby-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="groupby-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="groupby-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="groupby-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="groupby-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="islice">class <strong>islice</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#islice">islice</a>(iterable,&nbsp;stop)&nbsp;--&gt;&nbsp;<a href="#islice">islice</a>&nbsp;<a href="builtins.html#object">object</a><br>
+<a href="#islice">islice</a>(iterable,&nbsp;start,&nbsp;stop[,&nbsp;step])&nbsp;--&gt;&nbsp;<a href="#islice">islice</a>&nbsp;<a href="builtins.html#object">object</a><br>
+&nbsp;<br>
+Return&nbsp;an&nbsp;iterator&nbsp;whose&nbsp;next()&nbsp;method&nbsp;returns&nbsp;selected&nbsp;values&nbsp;from&nbsp;an<br>
+iterable.&nbsp;&nbsp;If&nbsp;start&nbsp;is&nbsp;specified,&nbsp;will&nbsp;skip&nbsp;all&nbsp;preceding&nbsp;elements;<br>
+otherwise,&nbsp;start&nbsp;defaults&nbsp;to&nbsp;zero.&nbsp;&nbsp;Step&nbsp;defaults&nbsp;to&nbsp;one.&nbsp;&nbsp;If<br>
+specified&nbsp;as&nbsp;another&nbsp;value,&nbsp;step&nbsp;determines&nbsp;how&nbsp;many&nbsp;values&nbsp;are<br>
+skipped&nbsp;between&nbsp;successive&nbsp;calls.&nbsp;&nbsp;Works&nbsp;like&nbsp;a&nbsp;slice()&nbsp;on&nbsp;a&nbsp;list<br>
+but&nbsp;returns&nbsp;an&nbsp;iterator.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="islice-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="islice-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="islice-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="islice-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="islice-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="islice-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="pairwise">class <strong>pairwise</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#pairwise">pairwise</a>(iterable,&nbsp;/)<br>
+&nbsp;<br>
+Return&nbsp;an&nbsp;iterator&nbsp;of&nbsp;overlapping&nbsp;pairs&nbsp;taken&nbsp;from&nbsp;the&nbsp;input&nbsp;iterator.<br>
+&nbsp;<br>
+s&nbsp;-&gt;&nbsp;(s0,s1),&nbsp;(s1,s2),&nbsp;(s2,&nbsp;s3),&nbsp;...<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="pairwise-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="pairwise-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="pairwise-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="pairwise-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="permutations">class <strong>permutations</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#permutations">permutations</a>(iterable,&nbsp;r=None)<br>
+&nbsp;<br>
+Return&nbsp;successive&nbsp;r-length&nbsp;<a href="#permutations">permutations</a>&nbsp;of&nbsp;elements&nbsp;in&nbsp;the&nbsp;iterable.<br>
+&nbsp;<br>
+<a href="#permutations">permutations</a>(range(3),&nbsp;2)&nbsp;--&gt;&nbsp;(0,1),&nbsp;(0,2),&nbsp;(1,0),&nbsp;(1,2),&nbsp;(2,0),&nbsp;(2,1)<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="permutations-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="permutations-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="permutations-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="permutations-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="permutations-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<dl><dt><a name="permutations-__sizeof__"><strong>__sizeof__</strong></a>(...)</dt><dd><span class="code">Returns&nbsp;size&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="permutations-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="product">class <strong>product</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#product">product</a>(*iterables,&nbsp;<a href="#repeat">repeat</a>=1)&nbsp;--&gt;&nbsp;<a href="#product">product</a>&nbsp;<a href="builtins.html#object">object</a><br>
+&nbsp;<br>
+Cartesian&nbsp;<a href="#product">product</a>&nbsp;of&nbsp;input&nbsp;iterables.&nbsp;&nbsp;Equivalent&nbsp;to&nbsp;nested&nbsp;for-loops.<br>
+&nbsp;<br>
+For&nbsp;example,&nbsp;<a href="#product">product</a>(A,&nbsp;B)&nbsp;returns&nbsp;the&nbsp;same&nbsp;as:&nbsp;&nbsp;((x,y)&nbsp;for&nbsp;x&nbsp;in&nbsp;A&nbsp;for&nbsp;y&nbsp;in&nbsp;B).<br>
+The&nbsp;leftmost&nbsp;iterators&nbsp;are&nbsp;in&nbsp;the&nbsp;outermost&nbsp;for-loop,&nbsp;so&nbsp;the&nbsp;output&nbsp;tuples<br>
+<a href="#cycle">cycle</a>&nbsp;in&nbsp;a&nbsp;manner&nbsp;similar&nbsp;to&nbsp;an&nbsp;odometer&nbsp;(with&nbsp;the&nbsp;rightmost&nbsp;element&nbsp;changing<br>
+on&nbsp;every&nbsp;iteration).<br>
+&nbsp;<br>
+To&nbsp;compute&nbsp;the&nbsp;<a href="#product">product</a>&nbsp;of&nbsp;an&nbsp;iterable&nbsp;with&nbsp;itself,&nbsp;specify&nbsp;the&nbsp;number<br>
+of&nbsp;repetitions&nbsp;with&nbsp;the&nbsp;optional&nbsp;<a href="#repeat">repeat</a>&nbsp;keyword&nbsp;argument.&nbsp;For&nbsp;example,<br>
+<a href="#product">product</a>(A,&nbsp;<a href="#repeat">repeat</a>=4)&nbsp;means&nbsp;the&nbsp;same&nbsp;as&nbsp;<a href="#product">product</a>(A,&nbsp;A,&nbsp;A,&nbsp;A).<br>
+&nbsp;<br>
+<a href="#product">product</a>('ab',&nbsp;range(3))&nbsp;--&gt;&nbsp;('a',0)&nbsp;('a',1)&nbsp;('a',2)&nbsp;('b',0)&nbsp;('b',1)&nbsp;('b',2)<br>
+<a href="#product">product</a>((0,1),&nbsp;(0,1),&nbsp;(0,1))&nbsp;--&gt;&nbsp;(0,0,0)&nbsp;(0,0,1)&nbsp;(0,1,0)&nbsp;(0,1,1)&nbsp;(1,0,0)&nbsp;...<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="product-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="product-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="product-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="product-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="product-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<dl><dt><a name="product-__sizeof__"><strong>__sizeof__</strong></a>(...)</dt><dd><span class="code">Returns&nbsp;size&nbsp;in&nbsp;memory,&nbsp;in&nbsp;bytes.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="product-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="repeat">class <strong>repeat</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#repeat">repeat</a>(<a href="builtins.html#object">object</a>&nbsp;[,times])&nbsp;-&gt;&nbsp;create&nbsp;an&nbsp;iterator&nbsp;which&nbsp;returns&nbsp;the&nbsp;<a href="builtins.html#object">object</a><br>
+for&nbsp;the&nbsp;specified&nbsp;number&nbsp;of&nbsp;times.&nbsp;&nbsp;If&nbsp;not&nbsp;specified,&nbsp;returns&nbsp;the&nbsp;<a href="builtins.html#object">object</a><br>
+endlessly.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="repeat-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="repeat-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="repeat-__length_hint__"><strong>__length_hint__</strong></a>(...)</dt><dd><span class="code">Private&nbsp;method&nbsp;returning&nbsp;an&nbsp;estimate&nbsp;of&nbsp;len(list(it)).</span></dd></dl>
+
+<dl><dt><a name="repeat-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="repeat-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="repeat-__repr__"><strong>__repr__</strong></a>(self, /)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="repeat-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="starmap">class <strong>starmap</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#starmap">starmap</a>(function,&nbsp;iterable,&nbsp;/)<br>
+&nbsp;<br>
+Return&nbsp;an&nbsp;iterator&nbsp;whose&nbsp;values&nbsp;are&nbsp;returned&nbsp;from&nbsp;the&nbsp;function&nbsp;evaluated&nbsp;with&nbsp;an&nbsp;argument&nbsp;tuple&nbsp;taken&nbsp;from&nbsp;the&nbsp;given&nbsp;sequence.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="starmap-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="starmap-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="starmap-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="starmap-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="starmap-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="takewhile">class <strong>takewhile</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#takewhile">takewhile</a>(predicate,&nbsp;iterable,&nbsp;/)<br>
+&nbsp;<br>
+Return&nbsp;successive&nbsp;entries&nbsp;from&nbsp;an&nbsp;iterable&nbsp;as&nbsp;long&nbsp;as&nbsp;the&nbsp;predicate&nbsp;evaluates&nbsp;to&nbsp;true&nbsp;for&nbsp;each&nbsp;entry.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="takewhile-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="takewhile-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="takewhile-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="takewhile-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="takewhile-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="takewhile-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="zip_longest">class <strong>zip_longest</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#zip_longest">zip_longest</a>(iter1&nbsp;[,iter2&nbsp;[...]],&nbsp;[fillvalue=None])&nbsp;--&gt;&nbsp;<a href="#zip_longest">zip_longest</a>&nbsp;<a href="builtins.html#object">object</a><br>
+&nbsp;<br>
+Return&nbsp;a&nbsp;<a href="#zip_longest">zip_longest</a>&nbsp;<a href="builtins.html#object">object</a>&nbsp;whose&nbsp;.<a href="#zip_longest-__next__">__next__</a>()&nbsp;method&nbsp;returns&nbsp;a&nbsp;tuple&nbsp;where<br>
+the&nbsp;i-th&nbsp;element&nbsp;comes&nbsp;from&nbsp;the&nbsp;i-th&nbsp;iterable&nbsp;argument.&nbsp;&nbsp;The&nbsp;.<a href="#zip_longest-__next__">__next__</a>()<br>
+method&nbsp;continues&nbsp;until&nbsp;the&nbsp;longest&nbsp;iterable&nbsp;in&nbsp;the&nbsp;argument&nbsp;sequence<br>
+is&nbsp;exhausted&nbsp;and&nbsp;then&nbsp;it&nbsp;raises&nbsp;StopIteration.&nbsp;&nbsp;When&nbsp;the&nbsp;shorter&nbsp;iterables<br>
+are&nbsp;exhausted,&nbsp;the&nbsp;fillvalue&nbsp;is&nbsp;substituted&nbsp;in&nbsp;their&nbsp;place.&nbsp;&nbsp;The&nbsp;fillvalue<br>
+defaults&nbsp;to&nbsp;None&nbsp;or&nbsp;can&nbsp;be&nbsp;specified&nbsp;by&nbsp;a&nbsp;keyword&nbsp;argument.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="zip_longest-__getattribute__"><strong>__getattribute__</strong></a>(self, name, /)</dt><dd><span class="code">Return&nbsp;getattr(self,&nbsp;name).</span></dd></dl>
+
+<dl><dt><a name="zip_longest-__iter__"><strong>__iter__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;iter(self).</span></dd></dl>
+
+<dl><dt><a name="zip_longest-__next__"><strong>__next__</strong></a>(self, /)</dt><dd><span class="code">Implement&nbsp;next(self).</span></dd></dl>
+
+<dl><dt><a name="zip_longest-__reduce__"><strong>__reduce__</strong></a>(...)</dt><dd><span class="code">Return&nbsp;state&nbsp;information&nbsp;for&nbsp;pickling.</span></dd></dl>
+
+<dl><dt><a name="zip_longest-__setstate__"><strong>__setstate__</strong></a>(...)</dt><dd><span class="code">Set&nbsp;state&nbsp;information&nbsp;for&nbsp;unpickling.</span></dd></dl>
+
+<hr>
+Static methods defined here:<br>
+<dl><dt><a name="zip_longest-__new__"><strong>__new__</strong></a>(*args, **kwargs)</dt><dd><span class="code">Create&nbsp;and&nbsp;return&nbsp;a&nbsp;new&nbsp;<a href="builtins.html#object">object</a>.&nbsp;&nbsp;See&nbsp;help(type)&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-tee"><strong>tee</strong></a>(iterable, n=2, /)</dt><dd><span class="code">Returns&nbsp;a&nbsp;tuple&nbsp;of&nbsp;n&nbsp;independent&nbsp;iterators.</span></dd></dl>
+</td></tr></table>
